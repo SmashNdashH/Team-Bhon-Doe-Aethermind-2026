@@ -91,11 +91,44 @@ Per **Section 7.2** of the Aethermind 2026 Official Rulebook, Team Bhon-Doe expl
 
 ---
 
-## 7. Quick Start (Run Round 1 Static Prototype Locally)
+## 7. Repository Structure & Quick Start
 
-Directory layout (Section 5.3 compliant - zero `backend/` folder before Dec 11 at 12:00 PM):
-- `frontend/` - Static Vite + React + Tailwind + Leaflet UI prototype (`frontend/src/data/mockScenarios.js`)
-- `docs/` - Judge-facing deliverables (7-slide Lean Canvas Pitch Deck PDF/HTML, Market Research, 10-Day Round 3 Architecture Blueprint, 3-Minute Video Pitch Script)
+Per **Section 5.3**, no `backend/` directory, database schema, or AI/ML code exists prior to **December 11, 2026 at 12:00 PM**:
+
+```text
+Team-Bhon-Doe-Aethermind-2026/
+|-- .gitignore                                # Excludes secrets, .eml, local handoff notes, node_modules, dist
+|-- LICENSE                                   # MIT Open-Source License (Team Bhon-Doe 2026)
+|-- README.md                                 # Project overview, SDG impact, and Section 7.2 AI/API disclosure
+|-- vercel.json                               # Builds frontend/ and serves frontend/dist on Vercel
+|-- docs/
+|   |-- ARCHITECTURE_PLAN.md                  # 3-Stage Hybrid Blueprint & Day 1-10 Round 3 Sprint (Dec 11-20)
+|   |-- MARKET_RESEARCH.md                    # Cited Bangladesh Bank, BFIU, CID, BBS, GSMA & BDT Unit Economics
+|   |-- Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf # Exact 7-slide 16:9 Lean Canvas & Pitch Deck (0 overflow)
+|   |-- VIDEO_PITCH_SCRIPT.md                 # Exact 3-minute Section 3.3 timed YouTube script (Abrar/Anindya/Sayed)
+|   |-- pitch_deck.html                       # Reproducible HTML/SVG source for the 7-slide PDF deck
+|   `-- sabdhan_live_broll.mp4                # 1080p 30fps live walkthrough B-roll for the pitch video
+`-- frontend/                                 # Static Round 1 UI prototype ONLY (zero backend/AI calls)
+    |-- index.html                            # Dark color-scheme metadata, Google Fonts, SVG shield favicon
+    |-- package.json                          # React 18, Vite 6, Tailwind CSS 3, Leaflet 1.9, lucide-react
+    |-- package-lock.json                     # Deterministic frontend dependency lockfile
+    |-- postcss.config.js                     # PostCSS + Tailwind pipeline config
+    |-- tailwind.config.js                    # Dhaka Guard obsidian-emerald, MFS magenta & Bangla font tokens
+    |-- vite.config.js                        # Vite React build configuration
+    `-- src/
+        |-- main.jsx                          # React entry point + Leaflet stylesheet import
+        |-- index.css                         # Dhaka Guard theme, accessible focus/scrollbars, radar animations
+        |-- App.jsx                           # Accessible 4-view shell, Round 1 badge, EN/Bangla language toggle
+        |-- data/
+        |   `-- mockScenarios.js              # Curated static Bangla/Banglish presets, districts, B2B & sprint mocks
+        `-- components/
+            |-- ScamSimulatorView.jsx         # Hero Android phone shield, token highlights, 0-100 gauge, Bangla TTS
+            |-- HotspotMapView.jsx            # Interactive Leaflet dark Bangladesh map with 8 pulsing clusters
+            |-- FamilyGuardianView.jsx        # 4-step dual-phone rural parent to urban guardian escalation flow
+            `-- B2BConsoleRoadmapView.jsx     # Pre-transaction Bank/MFS Risk API console & Dec 11-20 build plan
+```
+
+### Run Round 1 Static Prototype Locally
 
 ```bash
 npm --prefix frontend install
@@ -113,12 +146,12 @@ npm --prefix frontend run preview
 
 ## 8. Round 1 Required Public Deliverables (Section 3.2)
 
-| Deliverable | Status / Link |
+| Deliverable | Live Public Link / Status |
 | :--- | :--- |
-| **01 Lean Canvas / Pitch Deck (Max 7 Slides, Google Drive PDF)** | *Pending final Google Drive public link* (`docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf`) |
-| **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | *Pending final YouTube unlisted/public link* (`docs/VIDEO_PITCH_SCRIPT.md`) |
-| **03 Public GitHub Repository (Created >= Nov 25, 2026)** | Public MIT Repository (Static Round 1 UI + Docs Only) |
-| **04 Deployed Frontend Prototype (Vercel)** | *Pending live Vercel deployment URL* |
+| **01 Lean Canvas / Pitch Deck (Max 7 Slides, Google Drive PDF)** | *Pending Google Drive "Anyone with the link" URL* (Repo PDF: [docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf)) |
+| **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | *Pending YouTube Public/Unlisted URL* (Script: [docs/VIDEO_PITCH_SCRIPT.md](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/VIDEO_PITCH_SCRIPT.md) · B-Roll: [docs/sabdhan_live_broll.mp4](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/sabdhan_live_broll.mp4)) |
+| **03 Public GitHub Repository (Created >= Nov 25, 2026)** | https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026 *(Public MIT · Created Dec 5, 2026 · Static Round 1 UI + Docs Only)* |
+| **04 Deployed Frontend Prototype (Vercel)** | *Pending live Vercel URL (auto-builds `frontend/` via `vercel.json`)* |
 
 ---
 
