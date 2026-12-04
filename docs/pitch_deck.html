@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabdhan AI - Aethermind 2026 Lean Canvas &amp; Pitch Deck (Team Bhon-Doe)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background: #040a08;
+        color: #ecfdf5;
+        font-family: 'Space Grotesk', 'Anek Bangla', sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 24px 0;
+      }
+
+      .slide {
+        width: 1280px;
+        height: 720px;
+        padding: 34px 46px 28px;
+        background:
+          radial-gradient(circle at 10% 10%, rgba(226, 19, 110, 0.16), transparent 36%),
+          radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.15), transparent 40%),
+          linear-gradient(180deg, #07110e 0%, #091713 100%);
+        border: 1px solid rgba(16, 185, 129, 0.22);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .slide::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(16, 185, 129, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
+        background-size: 36px 36px;
+        pointer-events: none;
+      }
+
+      .slide:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      @media print {
+        body {
+          background: #07110e;
+        }
+        .deck {
+          padding: 0;
+          gap: 0;
+          display: block;
+        }
+        .slide {
+          border: none;
+          margin: 0;
+        }
+      }
+
+      .slide-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.18);
+        padding-bottom: 12px;
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: #6ee7b7;
+      }
+
+      .rubric-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        background: rgba(226, 19, 110, 0.15);
+        border: 1px solid rgba(226, 19, 110, 0.45);
+        color: #fbcfe8;
+      }
+
+      .slide-body {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+        padding: 12px 0;
+        min-height: 0;
+      }
+
+      .slide-foot {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(16, 185, 129, 0.15);
+        padding-top: 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: rgba(167, 243, 208, 0.65);
+      }
+
+      h1 {
+        font-size: 46px;
+        line-height: 1.08;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font-size: 31px;
+        line-height: 1.15;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.015em;
+      }
+
+      .subtitle {
+        font-size: 16px;
+        color: #a7f3d0;
+        line-height: 1.45;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .card {
+        background: rgba(13, 28, 23, 0.9);
+        border: 1px solid rgba(16, 185, 129, 0.24);
+        border-radius: 14px;
+        padding: 15px 17px;
+      }
+
+      .card-magenta {
+        background: linear-gradient(155deg, rgba(43, 11, 22, 0.92), rgba(13, 28, 23, 0.92));
+        border: 1px solid rgba(226, 19, 110, 0.45);
+      }
+
+      .card-amber {
+        background: linear-gradient(155deg, rgba(40, 26, 8, 0.9), rgba(13, 28, 23, 0.92));
+        border: 1px solid rgba(245, 158, 11, 0.45);
+      }
+
+      .kpi-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .kpi-label {
+        font-size: 12px;
+        color: #d1fae5;
+        margin-top: 4px;
+        line-height: 1.35;
+      }
+
+      .mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .bangla {
+        font-family: 'Anek Bangla', 'Space Grotesk', sans-serif;
+      }
+
+      .text-emerald { color: #10b981; }
+      .text-magenta { color: #e2136e; }
+      .text-pink { color: #f9a8d4; }
+      .text-amber { color: #f59e0b; }
+      .text-crimson { color: #ef4444; }
+      .text-muted { color: #a7f3d0; opacity: 0.78; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      th,
+      td {
+        padding: 7px 10px;
+        text-align: left;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.16);
+      }
+
+      th {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: #6ee7b7;
+        background: rgba(16, 185, 129, 0.08);
+      }
+
+      ul.clean {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      ul.clean li::before {
+        content: '>';
+        font-family: 'JetBrains Mono', monospace;
+        color: #10b981;
+        font-weight: 700;
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+      <!-- SLIDE 1: HOOK & TEAM BHON-DOE -->
+      <section class="slide">
+        <div class="slide-top">
+          <div class="brand-pill">
+            <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#0D1C17" stroke="#10B981" stroke-width="1.5" />
+              <path d="M16 5L7 9v6.8c0 5.4 3.8 10.4 9 11.8 5.2-1.4 9-6.4 9-11.8V9l-9-4z" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="1.8" />
+              <path d="M12.5 16l2.3 2.3 4.8-4.8" fill="none" stroke="#E2136E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>SABDHAN AI · DHAKA GUARD</span>
+          </div>
+          <div class="rubric-tag">AETHERMIND 2026 · FINTECH TRACK · TEAM AM26-0463</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="align-items: center; gap: 28px;">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="mono" style="font-size: 12px; color: #f9a8d4; font-weight: 700;">
+                PRE-TRANSACTION BANGLA &amp; BANGLISH MFS SCAM SHIELD
+              </div>
+              <h1>
+                Stop Mobile Money Scams <span class="text-emerald">Before the PIN Leaves</span> the Phone
+              </h1>
+              <p class="subtitle">
+                Bangladesh's MFS rails process <strong style="color:#fff;">Tk 2.14 trillion/month</strong> across <strong style="color:#fff;">262.1M accounts</strong>, yet victims recover just <strong class="text-crimson">8.7%</strong> of stolen funds. Sabdhan AI intercepts Bangla &amp; Banglish social engineering in real time.
+              </p>
+              <div class="card" style="padding: 12px 16px;">
+                <div class="mono" style="font-size: 11px; color: #6ee7b7; margin-bottom: 6px;">
+                  TEAM BHON-DOE · NORTH SOUTH UNIVERSITY (NSU)
+                </div>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: #fff;">
+                  <span>Abrar Mohammed Tanzim Alam</span>
+                  <span>·</span>
+                  <span>Anindya Saha Ani</span>
+                  <span>·</span>
+                  <span>Sayed Ashraful Islam Opin</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="card card-magenta">
+                <div class="kpi-num text-crimson">Tk 81.33 Crore</div>
+                <div class="kpi-label">
+                  Reported MFS fraud losses (Bangladesh Bank Payment Systems Report), with <strong style="color:#fff;">Tk 74.26 crore unrecovered</strong> (only 8.7% recovered).
+                </div>
+              </div>
+              <div class="grid-2" style="gap: 12px;">
+                <div class="card">
+                  <div class="kpi-num text-emerald">262.1M</div>
+                  <div class="kpi-label">Registered MFS accounts (132.4M rural) · Sept 2026 BB data</div>
+                </div>
+                <div class="card">
+                  <div class="kpi-num text-amber">81,423</div>
+                  <div class="kpi-label">Total reported payment fraud cases (27K-28K MFS incidents/qtr)</div>
+                </div>
+              </div>
+              <div class="card" style="padding: 11px 16px; border-color: rgba(245,158,11,0.4);">
+                <div class="mono" style="font-size: 11px; color: #fde68a;">
+                  ROUND 1 COMPLIANCE (SECTION 5.3): Static UI Prototype &amp; Research Only · Backend/AI Build Dec 11-20
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Sabdhan AI · Microfinance &amp; Financial Inclusion</span>
+          <span>Slide 1 / 7</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PROBLEM STATEMENT (30% RUBRIC) -->
+      <section class="slide">
+        <div class="slide-top">
+          <div class="brand-pill"><span>02 · PROBLEM STATEMENT &amp; SOLUTION FIT</span></div>
+          <div class="rubric-tag">RUBRIC WEIGHT: 30% · URGENT BANGLADESH MFS CRISIS</div>
+        </div>
+
+        <div class="slide-body">
+          <h2>Why Bangla/Banglish Social Engineering Defeats Current Defenses</h2>
+          <div class="grid-3">
+            <div class="card card-magenta">
+              <div class="kpi-num text-pink">88%+</div>
+              <div class="kpi-label">Share of all unrecovered national payment fraud happening on MFS rails (New Age BD / BB Report).</div>
+            </div>
+            <div class="card">
+              <div class="kpi-num text-amber">1.75 Lakh</div>
+              <div class="kpi-label">MFS accounts frozen by BFIU over gambling, hundi &amp; fraud; CID traced Tk 2.26 Cr routed via 1 rented agent in 3 days.</div>
+            </div>
+            <div class="card">
+              <div class="kpi-num text-emerald">65-71.5%</div>
+              <div class="kpi-label">Rural literacy rate (BBS) vs. 132.4M rural MFS accounts, leaving parents vulnerable to Bangla voice/SMS coercion.</div>
+            </div>
+          </div>
+
+          <!-- 60-Second Attack Flow SVG -->
+          <div class="card" style="padding: 14px 18px;">
+            <div class="mono" style="font-size: 11px; color: #6ee7b7; margin-bottom: 10px;">
+              THE 120-SECOND BANGLADESH MFS ATTACK WINDOW (WHY POST-THEFT HOTLINES FAIL)
+            </div>
+            <svg viewBox="0 0 1140 120" width="100%" height="110" aria-label="120-second scam attack window vs Sabdhan AI pre-transaction block">
+              <rect x="4" y="14" width="250" height="86" rx="12" fill="#1C0C12" stroke="#E2136E" stroke-width="1.5" />
+              <text x="18" y="40" fill="#F9A8D4" font-family="JetBrains Mono" font-size="12" font-weight="700">0:00s · FAKE SMS / CALL</text>
+              <text x="18" y="62" fill="#FFFFFF" font-size="13" font-weight="600">"Bhul kore Tk 5,000 pathaisi"</text>
+              <text x="18" y="82" fill="#CBD5E1" font-size="11">Fresh rotated SIM (invisible to Truecaller)</text>
+
+              <line x1="258" y1="57" x2="298" y2="57" stroke="#E2136E" stroke-width="2.5" />
+              <polygon points="298,51 310,57 298,63" fill="#E2136E" />
+
+              <rect x="314" y="14" width="265" height="86" rx="12" fill="#0D281E" stroke="#10B981" stroke-width="2.5" />
+              <text x="328" y="40" fill="#10B981" font-family="JetBrains Mono" font-size="12" font-weight="700">0:03s · SABDHAN INTERCEPT</text>
+              <text x="328" y="62" fill="#FFFFFF" font-size="13" font-weight="600">Red Shield + Bangla Audio Alert</text>
+              <text x="328" y="82" fill="#A7F3D0" font-size="11">+ Family Guardian notified in &lt;= 15s</text>
+
+              <line x1="583" y1="57" x2="623" y2="57" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,4" />
+              <polygon points="623,51 635,57 623,63" fill="#EF4444" />
+
+              <rect x="639" y="14" width="235" height="86" rx="12" fill="#1A1111" stroke="#EF4444" stroke-width="1.5" />
+              <text x="653" y="40" fill="#FCA5A5" font-family="JetBrains Mono" font-size="12" font-weight="700">1:30m · WITHOUT SABDHAN</text>
+              <text x="653" y="62" fill="#FFFFFF" font-size="13" font-weight="600">PIN/OTP Surrendered &amp; Cashed Out</text>
+              <text x="653" y="82" fill="#CBD5E1" font-size="11">Split across mule wallets (Madhukhali/DB)</text>
+
+              <line x1="878" y1="57" x2="914" y2="57" stroke="#94A3B8" stroke-width="2" />
+              <polygon points="914,51 926,57 914,63" fill="#94A3B8" />
+
+              <rect x="930" y="14" width="206" height="86" rx="12" fill="#111827" stroke="#64748B" stroke-width="1.5" />
+              <text x="944" y="40" fill="#CBD5E1" font-family="JetBrains Mono" font-size="12" font-weight="700">POST-THEFT HOTLINES</text>
+              <text x="944" y="62" fill="#EF4444" font-size="14" font-weight="700">Only 8.7% Recovered</text>
+              <text x="944" y="82" fill="#94A3B8" font-size="11">16247 / 16167 / 999 called too late</text>
+            </svg>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="mono text-pink" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">CRIMINAL INFRASTRUCTURE (CID &amp; DMP DB)</div>
+              <ul class="clean">
+                <li>Organized hubs (e.g., Faridpur Madhukhali) harvest customer numbers from agent logbooks &amp; use fake-NID biometric SIMs.</li>
+                <li>Top 5 hooks: Fake Cash-In, Fake KYC Block, 5-Lakh Lottery, Parcel .xyz Phishing, Elderly Remittance Impersonation.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="mono text-emerald" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">WHY SABDHAN AI SOLVES THE ROOT CAUSE</div>
+              <ul class="clean">
+                <li>Inspects <strong style="color:#fff;">message intent, sender mask &amp; URL</strong> locally rather than relying on stale caller-ID history.</li>
+                <li>Speaks <strong style="color:#fff;">clear Bangla voice warnings</strong> and alerts urban guardians before any PIN leaves the phone.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Sources: Bangladesh Bank Payment Systems Report, BFIU, CID, DMP DB, BBS</span>
+          <span>Slide 2 / 7</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: MARKET RESEARCH, TAM/SAM/SOM & COMPETITORS (25% RUBRIC) -->
+      <section class="slide">
+        <div class="slide-top">
+          <div class="brand-pill"><span>03 · MARKET RESEARCH, SEGMENTS &amp; COMPETITIVE GAP</span></div>
+          <div class="rubric-tag">RUBRIC WEIGHT: 25% · VALIDATED DEMAND &amp; SIZING</div>
+        </div>
+
+        <div class="slide-body">
+          <h2>Massive Underserved Market Across Consumers, Guardians &amp; Banks</h2>
+          <div class="grid-2" style="grid-template-columns: 1.05fr 1.25fr; gap: 18px;">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="card">
+                <div class="mono text-emerald" style="font-size: 11px; font-weight: 700; margin-bottom: 8px;">BOTTOM-UP TAM / SAM / SOM (1 USD = 120 BDT)</div>
+                <div style="display: flex; flex-direction: column; gap: 9px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px;">
+                      <span><strong>TAM:</strong> 50M+ smartphone active MFS + 61 banks / 13 MFS</span>
+                      <span class="mono text-emerald">৳3,300 Cr ($275M)</span>
+                    </div>
+                    <div style="height:8px; background:#050C0A; border-radius:6px; margin-top:4px; overflow:hidden;">
+                      <div style="width:100%; height:100%; background:#10B981;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px;">
+                      <span><strong>SAM:</strong> 12M urban-rural households + 25 Tier-1/2 FIs</span>
+                      <span class="mono text-amber">৳795.6 Cr ($66.3M)</span>
+                    </div>
+                    <div style="height:8px; background:#050C0A; border-radius:6px; margin-top:4px; overflow:hidden;">
+                      <div style="width:48%; height:100%; background:#F59E0B;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px;">
+                      <span><strong>SOM (24 Mo):</strong> 25K-35K Family + 80K-120K Telco + 3-4 B2B</span>
+                      <span class="mono text-pink">৳2.67 - 4.56 Cr ARR</span>
+                    </div>
+                    <div style="height:8px; background:#050C0A; border-radius:6px; margin-top:4px; overflow:hidden;">
+                      <div style="width:20%; height:100%; background:#E2136E;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="mono text-amber" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">VALIDATED TARGET SEGMENTS (BTRC / BBS / GSMA)</div>
+                <ul class="clean">
+                  <li><strong>B2C Beachhead (Ages 20-40):</strong> Urban earners &amp; students paying ৳49/mo to shield parents in 64 districts.</li>
+                  <li><strong>Digital Literacy Gap:</strong> 99% 4G coverage vs. 46% unique mobile internet adoption; &gt;75% smartphone penetration (189-191M mobile subs).</li>
+                  <li><strong>B2B Buyers:</strong> 13+ MFS wallets (bKash ~60-67% share, Nagad ~95M profiles) &amp; bank apps (e.g., Pubali Bank PI).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="mono text-pink" style="font-size: 11px; font-weight: 700; margin-bottom: 8px;">COMPETITIVE GAP MATRIX</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th>Sabdhan AI</th>
+                    <th>Truecaller</th>
+                    <th>Hotlines 16247/999</th>
+                    <th>Google SMS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Bangla + Banglish NLP</strong></td>
+                    <td class="text-emerald"><strong>Yes (Native)</strong></td>
+                    <td>No (Caller ID)</td>
+                    <td>Manual Voice</td>
+                    <td>English-first</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fresh Burner SIMs</strong></td>
+                    <td class="text-emerald"><strong>Yes (Content)</strong></td>
+                    <td class="text-crimson">No (Blind)</td>
+                    <td>No</td>
+                    <td>Weak</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pre-Loss Block</strong></td>
+                    <td class="text-emerald"><strong>&lt;50ms Real-Time</strong></td>
+                    <td>Call screen only</td>
+                    <td class="text-crimson">Post-theft (8.7%)</td>
+                    <td>Partial</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bangla Voice Alert</strong></td>
+                    <td class="text-emerald"><strong>Yes (1-Tap)</strong></td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>No</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Family Guardian</strong></td>
+                    <td class="text-emerald"><strong>Yes (৳49/mo)</strong></td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>No</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Zero Contact Upload</strong></td>
+                    <td class="text-emerald"><strong>Yes (Privacy)</strong></td>
+                    <td class="text-crimson">Uploads Contacts</td>
+                    <td>N/A</td>
+                    <td>Cloud-synced</td>
+                  </tr>
+                  <tr>
+                    <td><strong>B2B Bank/MFS API</strong></td>
+                    <td class="text-emerald"><strong>Yes (BDT SaaS)</strong></td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Sources: BTRC, BBS ICT Survey, GSMA Intelligence, Bangladesh Bank, Pubali Bank PLC</span>
+          <span>Slide 3 / 7</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: SOLUTION & LIVE PROTOTYPE FLOW -->
+      <section class="slide">
+        <div class="slide-top">
+          <div class="brand-pill"><span>04 · SABDHAN AI SOLUTION &amp; INTERACTIVE PROTOTYPE</span></div>
+          <div class="rubric-tag">DHAKA GUARD · 4 WORKING ROUND 1 STATIC VIEWS ON VERCEL</div>
+        </div>
+
+        <div class="slide-body">
+          <h2>Four Tactile Protection Modules Built Around Real Bangladeshi Users</h2>
+          <div class="grid-4">
+            <div class="card card-magenta" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="mono text-pink" style="font-size: 11px; font-weight: 700;">01 · HERO SIMULATOR</div>
+                <h3 style="font-size: 16px; color:#fff; margin: 6px 0;">Live Phone Scam-Shield</h3>
+                <p style="font-size: 12px; color:#d1fae5; line-height:1.45;">
+                  6 curated Bangla/Banglish MFS presets (including a <strong>Legitimate bKash Notice</strong> proving zero false alarm) with animated token highlights &amp; 0-100 risk gauge.
+                </p>
+              </div>
+              <div class="mono text-emerald" style="font-size: 11px; margin-top: 10px;">+ 1-Tap Bangla Web Speech Audio</div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="mono text-emerald" style="font-size: 11px; font-weight: 700;">02 · GEOSPATIAL INTEL</div>
+                <h3 style="font-size: 16px; color:#fff; margin: 6px 0;">64-District Hotspot Map</h3>
+                <p style="font-size: 12px; color:#d1fae5; line-height:1.45;">
+                  Dark-tile Leaflet map pulsing across 8 high-risk clusters (Faridpur Madhukhali, Dhaka, Bogura, Chattogram, Cumilla, Sylhet, Khulna, Rajshahi).
+                </p>
+              </div>
+              <div class="mono text-amber" style="font-size: 11px; margin-top: 10px;">Click-to-Inspect Tactic Cards</div>
+            </div>
+
+            <div class="card card-amber" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="mono text-amber" style="font-size: 11px; font-weight: 700;">03 · INCLUSION HOOK</div>
+                <h3 style="font-size: 16px; color:#fff; margin: 6px 0;">Family Guardian Mode</h3>
+                <p style="font-size: 12px; color:#d1fae5; line-height:1.45;">
+                  Dual-phone flow: rural parent's phone freezes *247#/PIN action &amp; plays Bangla reassurance while alerting their Dhaka guardian in &lt;= 15 seconds.
+                </p>
+              </div>
+              <div class="mono text-emerald" style="font-size: 11px; margin-top: 10px;">1-Tap Safe Callback + 16247</div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="mono text-emerald" style="font-size: 11px; font-weight: 700;">04 · ENTERPRISE RAIL</div>
+                <h3 style="font-size: 16px; color:#fff; margin: 6px 0;">B2B Risk API Console</h3>
+                <p style="font-size: 12px; color:#d1fae5; line-height:1.45;">
+                  Pre-transaction risk webhook for MFS wallets &amp; commercial bank apps (Pubali Bank PI / bKash context) emitting ALLOW / STEP_UP / HOLD_REVIEW.
+                </p>
+              </div>
+              <div class="mono text-pink" style="font-size: 11px; margin-top: 10px;">SHA-256 Hashed &amp; PIN Redacted</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 13px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+            <div>
+              <div class="mono text-emerald" style="font-size: 11px; font-weight: 700;">CORE USER FLOW IN ROUND 1 PROTOTYPE (100% STATIC MOCK DATA)</div>
+              <div style="font-size: 13px; color: #fff; margin-top: 3px;">
+                Incoming Bangla/Banglish SMS &rarr; Sender Mask + Token Highlight &rarr; 0-100 Risk Score + EN/BN Breakdown &rarr; Bangla Audio Warning &rarr; Family Guardian / 16247 Action
+              </div>
+            </div>
+            <div class="rubric-tag" style="white-space: nowrap;">Zero Backend / Zero AI Code Pre-Dec 11</div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>All Round 1 UI flows run on curated static mockScenarios.js</span>
+          <span>Slide 4 / 7</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: LEAN CANVAS, BUSINESS MODEL & BDT UNIT ECONOMICS (20% RUBRIC) -->
+      <section class="slide">
+        <div class="slide-top">
+          <div class="brand-pill"><span>05 · LEAN CANVAS, BUSINESS MODEL &amp; BDT UNIT ECONOMICS</span></div>
+          <div class="rubric-tag">RUBRIC WEIGHT: 20% · SUSTAINABLE BDT SCALABILITY</div>
+        </div>
+
+        <div class="slide-body">
+          <h2>Multi-Tier Revenue Engine With 86.7% B2C Margin &amp; 3.3x-4.25x LTV:CAC</h2>
+          <div class="grid-2" style="grid-template-columns: 1.15fr 1fr; gap: 18px;">
+            <div class="card">
+              <div class="mono text-emerald" style="font-size: 11px; font-weight: 700; margin-bottom: 8px;">4-TIER HYBRID MONETIZATION</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tier</th>
+                    <th>Price (BDT)</th>
+                    <th>Buyer &amp; Margin</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Consumer Shield</strong></td>
+                    <td class="mono text-emerald">৳0 / mo</td>
+                    <td>Mass Android acquisition funnel + local alerts</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Family Guardian</strong></td>
+                    <td class="mono text-amber"><strong>৳49 / mo</strong> (৳499/yr)</td>
+                    <td>Up to 5 relatives · <strong>86.7% Gross Margin</strong> (৳42.50/mo)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. B2B Risk API</strong></td>
+                    <td class="mono text-pink"><strong>৳1.5L-5L/mo</strong> + ৳0.05-0.15/call</td>
+                    <td>MFS &amp; Banks · <strong>~৳42L Avg ACV</strong> · ~82% Margin</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Telco VAS Pack</strong></td>
+                    <td class="mono text-emerald"><strong>৳15 / mo</strong> (৳9 net)</td>
+                    <td>60/40 carrier billing share across 64 districts</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="grid-3" style="margin-top: 12px; gap: 10px;">
+                <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(16,185,129,0.2); border-radius:10px; padding:9px;">
+                  <div class="mono text-emerald" style="font-size: 16px; font-weight: 700;">৳140-180</div>
+                  <div style="font-size: 11px; color:#cbd5e1;">Blended B2C CAC</div>
+                </div>
+                <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(16,185,129,0.2); border-radius:10px; padding:9px;">
+                  <div class="mono text-amber" style="font-size: 16px; font-weight: 700;">৳595 LTV</div>
+                  <div style="font-size: 11px; color:#cbd5e1;">14-mo avg lifetime</div>
+                </div>
+                <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(226,19,110,0.3); border-radius:10px; padding:9px;">
+                  <div class="mono text-pink" style="font-size: 16px; font-weight: 700;">3.3 - 4.2 mo</div>
+                  <div style="font-size: 11px; color:#cbd5e1;">CAC payback window</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="card card-magenta">
+                <div class="mono text-pink" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">WHY B2C COST STAYS AT ৳4.50 / USER / MO</div>
+                <ul class="clean">
+                  <li><strong>Edge-First Filtering (-৳1.50/mo):</strong> Stage 1 rules + compact CPU inference avoid costly USD LLM tokens.</li>
+                  <li><strong>Smart SMS Relay (-৳3.00/mo):</strong> Push is free; paid BD SMS triggers strictly on critical alerts.</li>
+                  <li><strong>MFS Checkout (-৳2.00/mo):</strong> ~4% bKash/Nagad gateway fee leaves <strong>৳42.50/mo</strong> profit.</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <div class="mono text-emerald" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">24-MONTH ARR PATH (BREAK-EVEN ~MO 11-13)</div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.08);">
+                  <span>Month 12 (12K Family + 40K VAS + 2 B2B)</span>
+                  <strong class="mono text-amber">~৳1.62 Cr ARR</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0 0;">
+                  <span>Month 24 (25K Family + 80K VAS + 3 B2B)</span>
+                  <strong class="mono text-emerald">~৳3.41 Cr ARR</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Channel Partners: NSU/BUCC Campus Drives, NGO/MFI Literacy Workshops, Telco VAS, Commercial Banks</span>
+          <span>Slide 5 / 7</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 10-DAY ROUND 3 ARCHITECTURE & FEASIBILITY (15% RUBRIC) -->
+      <section class="slide">
+        <div class="slide-top">
+          <div class="brand-pill"><span>06 · 10-DAY ROUND 3 ARCHITECTURE &amp; TECHNICAL FEASIBILITY</span></div>
+          <div class="rubric-tag">RUBRIC WEIGHT: 15% · DEC 11-20 BUILD PLAN (NOT AN LLM WRAPPER)</div>
+        </div>
+
+        <div class="slide-body">
+          <h2>3-Stage Hybrid Detection Pipeline Built Dec 11 - 20 Across All 3 Members</h2>
+          <!-- 3-Stage Pipeline SVG -->
+          <div class="card" style="padding: 12px 16px;">
+            <svg viewBox="0 0 1140 105" width="100%" height="96" aria-label="3-Stage Hybrid Pipeline: Stage 1 Normalizer, Stage 2 BanglaBERT ONNX, Stage 3 Velocity Policy">
+              <rect x="6" y="10" width="340" height="84" rx="12" fill="#0A1F18" stroke="#10B981" stroke-width="1.8" />
+              <text x="20" y="34" fill="#10B981" font-family="JetBrains Mono" font-size="11" font-weight="700">STAGE 1 · DETERMINISTIC (&lt; 5 ms)</text>
+              <text x="20" y="55" fill="#FFFFFF" font-size="13" font-weight="700">Bangla/Banglish Normalizer &amp; Allowlist</text>
+              <text x="20" y="75" fill="#A7F3D0" font-size="11">Unicode cleanup, official bKash/NAGAD masks, URL check</text>
+
+              <line x1="350" y1="52" x2="390" y2="52" stroke="#10B981" stroke-width="2.5" />
+              <polygon points="390,46 402,52 390,58" fill="#10B981" />
+
+              <rect x="406" y="10" width="350" height="84" rx="12" fill="#1A0E15" stroke="#E2136E" stroke-width="1.8" />
+              <text x="420" y="34" fill="#F9A8D4" font-family="JetBrains Mono" font-size="11" font-weight="700">STAGE 2 · CUSTOM ML (&lt; 25 ms CPU)</text>
+              <text x="420" y="55" fill="#FFFFFF" font-size="13" font-weight="700">TF-IDF Baseline + INT8 BanglaBERT ONNX</text>
+              <text x="420" y="75" fill="#FBCFE8" font-size="11">7-class classifier + token spans; &lt;2% FP on real alerts</text>
+
+              <line x1="760" y1="52" x2="800" y2="52" stroke="#F59E0B" stroke-width="2.5" />
+              <polygon points="800,46 812,52 800,58" fill="#F59E0B" />
+
+              <rect x="816" y="10" width="318" height="84" rx="12" fill="#1B1609" stroke="#F59E0B" stroke-width="1.8" />
+              <text x="830" y="34" fill="#FDE68A" font-family="JetBrains Mono" font-size="11" font-weight="700">STAGE 3 · POLICY &amp; API (&lt; 20 ms)</text>
+              <text x="830" y="55" fill="#FFFFFF" font-size="13" font-weight="700">Redis Velocity + Guardian + Risk API</text>
+              <text x="830" y="75" fill="#FDE68A" font-size="11">Mule cluster rules, &lt;=15s parent relay, PIN redaction</text>
+            </svg>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="mono text-emerald" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">DAYS 1 - 4 (DEC 11 - 14)</div>
+              <ul class="clean">
+                <li><strong>Day 1 (12 PM+):</strong> FastAPI + Docker PostgreSQL/Redis + synthetic corpus.</li>
+                <li><strong>Day 2:</strong> Stage 1 Bangla/Banglish normalizer &amp; URL parser.</li>
+                <li><strong>Day 3:</strong> TF-IDF calibrated baseline (&lt;2% FP gate).</li>
+                <li><strong>Day 4:</strong> Fine-tuned BanglaBERT INT8 ONNX + token spans.</li>
+              </ul>
+            </div>
+
+            <div class="card card-magenta">
+              <div class="mono text-pink" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">DAYS 5 - 7 (DEC 15 - 17)</div>
+              <ul class="clean">
+                <li><strong>Day 5:</strong> Redis velocity checks + <code>/v1/risk/pre-transaction</code>.</li>
+                <li><strong>Day 6:</strong> Family Guardian pairing &amp; critical escalation log.</li>
+                <li><strong>Day 7:</strong> Connect all 4 Round 1 React views to live FastAPI.</li>
+              </ul>
+            </div>
+
+            <div class="card card-amber">
+              <div class="mono text-amber" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">DAYS 8 - 10 + DEMO DAY (DEC 18 - 21)</div>
+              <ul class="clean">
+                <li><strong>Day 8:</strong> 64-district telemetry + Rules vs. AI ablation toggle.</li>
+                <li><strong>Day 9:</strong> Adversarial typo fuzzing &amp; &lt;50ms p95 load test.</li>
+                <li><strong>Day 10:</strong> Core freeze + 20-min panel rehearsal.</li>
+                <li><strong>Dec 21:</strong> Onsite polish &rarr; <strong>2:00 PM Strict Freeze</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Section 5.2 Commit Compliance: &gt;= 8/10 active days across Abrar, Anindya &amp; Sayed GitHub accounts</span>
+          <span>Slide 6 / 7</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: UN SDG ALIGNMENT (10% RUBRIC) & NATIONWIDE SCALING -->
+      <section class="slide">
+        <div class="slide-top">
+          <div class="brand-pill"><span>07 · UN SDG ALIGNMENT &amp; 64-DISTRICT SCALING ROADMAP</span></div>
+          <div class="rubric-tag">RUBRIC WEIGHT: 10% · MEASURABLE SOCIAL IMPACT</div>
+        </div>
+
+        <div class="slide-body">
+          <h2>Protecting Financial Inclusion Across All 64 Districts of Bangladesh</h2>
+          <div class="grid-3">
+            <div class="card" style="border-color: rgba(16,185,129,0.5);">
+              <div class="mono text-emerald" style="font-size: 12px; font-weight: 700;">PRIMARY · SDG TARGET 8.10</div>
+              <h3 style="font-size: 16px; color:#fff; margin: 6px 0;">Expand Safe Financial Access for All</h3>
+              <p style="font-size: 12px; color:#d1fae5; line-height:1.45;">
+                Strengthens trust in domestic MFS &amp; banking rails by stopping social engineering before PIN/OTP theft.
+              </p>
+              <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1); font-size:11px;" class="mono text-emerald">
+                KPIs: &gt;94% scam recall · &lt;2% FP · &lt;50ms API · 25K+ Year-1 shielded devices
+              </div>
+            </div>
+
+            <div class="card card-amber">
+              <div class="mono text-amber" style="font-size: 12px; font-weight: 700;">SECONDARY · SDG TARGET 1.4</div>
+              <h3 style="font-size: 16px; color:#fff; margin: 6px 0;">Protect Poor &amp; Vulnerable Savers</h3>
+              <p style="font-size: 12px; color:#d1fae5; line-height:1.45;">
+                Prevents irreversible micro-savings wipeouts (given 8.7% recovery) for rural elders &amp; women micro-merchants.
+              </p>
+              <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1); font-size:11px;" class="mono text-amber">
+                KPIs: 100% Bangla voice alerts · &lt;=15s guardian alert · BDT savings preserved
+              </div>
+            </div>
+
+            <div class="card card-magenta">
+              <div class="mono text-pink" style="font-size: 12px; font-weight: 700;">SUPPORTING · SDG TARGET 16.4</div>
+              <h3 style="font-size: 16px; color:#fff; margin: 6px 0;">Disrupt Illicit Financial Flows</h3>
+              <p style="font-size: 12px; color:#d1fae5; line-height:1.45;">
+                Flags rented mule-agent velocity and scam-to-hundi chains with anonymized BFIU-ready risk telemetry.
+              </p>
+              <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1); font-size:11px;" class="mono text-pink">
+                KPIs: Unique mule/phishing domains blocked · Anonymized hotspot feed
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 15px 18px;">
+            <div class="mono text-emerald" style="font-size: 11px; font-weight: 700; margin-bottom: 10px;">
+              GO-TO-MARKET &amp; 64-DISTRICT SCALING ROADMAP
+            </div>
+            <div class="grid-3" style="gap: 14px;">
+              <div>
+                <div class="mono" style="font-size: 12px; color:#fff; font-weight:700;">Phase 1 (Mo 1-3): University Beachhead</div>
+                <p style="font-size: 12px; color:#a7f3d0; margin-top:4px; line-height:1.4;">
+                  NSU, BRACU, DU &amp; BUET campus security drives + viral Bangla scam-breakdown reels &rarr; 25,000 free Android installs.
+                </p>
+              </div>
+              <div>
+                <div class="mono" style="font-size: 12px; color:#fff; font-weight:700;">Phase 2 (Mo 4-9): Family Guardian Loop</div>
+                <p style="font-size: 12px; color:#a7f3d0; margin-top:4px; line-height:1.4;">
+                  "Protect Ma-Baba" referral campaign for urban earners + NGO/MFI rural digital literacy workshops across high-risk districts.
+                </p>
+              </div>
+              <div>
+                <div class="mono" style="font-size: 12px; color:#fff; font-weight:700;">Phase 3 (Mo 10-24): Bank API &amp; Telco VAS</div>
+                <p style="font-size: 12px; color:#a7f3d0; margin-top:4px; line-height:1.4;">
+                  Pre-Transaction Risk API pilots with commercial banks (e.g., Pubali Bank PI) &amp; MFS + ৳15/mo zero-rated telco bundles nationwide.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>Team Bhon-Doe (AM26-0463) · North South University · MIT Open Source · Live Vercel Prototype Ready</span>
+          <span>Slide 7 / 7</span>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

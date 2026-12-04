@@ -1,0 +1,24 @@
+# Secrets, emails, and local agent coordination files (NEVER push to public repo)
+.env
+**/.env
+*.eml
+*.pdf.tmp
+AETHERMIND_HANDOFF.md
+Aethermind_2026_Official_Rulebook.pdf
+NEXT_HACKATHON_PLAYBOOK.md
+943114972_30636291282637390_3471658650463690071_n.png
+.claude/
+.puku-cli/
+.vscode/
+
+# Note: Root team guides/plans (TEAM_GUIDE.md, PLAN.md, MARKET_RESEARCH.md) stay tracked
+# for teammates during active dev, and are removed/archived right before final submission push.
+
+# Node & build caches
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vercel/
+.DS_Store
+Thumbs.db

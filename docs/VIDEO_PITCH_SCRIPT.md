@@ -1,0 +1,80 @@
+# Sabdhan AI - 3-Minute YouTube Video Pitch Script (Aethermind 2026)
+
+> **Rulebook Section 3.3 Strict Timing Lock:** Maximum `3:00` total duration. Every segment below matches the exact required timestamps (`0:00-0:30`, `0:30-2:25`, `2:25-2:45`, `2:45-3:00`).
+> **Team Speakers (Team Bhon-Doe `AM26-0463`, North South University):**
+> - **Abrar** (Abrar Mohammed Tanzim Alam)
+> - **Anindya** (Anindya Saha Ani)
+> - **Sayed** (Sayed Ashraful Islam Opin)
+> **Rulebook Section 5.3 & Whiteboard Check:** Natural plain English (zero jargon soup), explicitly states Round 1 is a static frontend mockup with backend/AI building Dec 11-20, and explains why our 3-stage hybrid pipeline is NOT a basic AI wrapper.
+
+---
+
+## Pacing & Production Summary
+
+- **Target Speaking Pace:** ~145 words per minute (~435 spoken words total across 3:00).
+- **Video Recording Format:** 1080p 60fps screen-capture B-roll of the live Vercel prototype + optional small speaker webcam corner or clean voiceover + slide inserts.
+- **Section 7.2 Transparency Note:** If any AI voiceover, thumbnail, or visual asset is used in the final edited video, place a clear visible label/watermark on screen and list the tool in the YouTube description and `README.md`.
+
+---
+
+## Segment 1: Introduction (`0:00 - 0:30` | 30 Seconds | ~72 Words)
+
+**Speaker:** **Abrar**
+
+- **`[0:00 - 0:10 | SCREEN CUE: Slide 1 - Sabdhan AI Dhaka Guard Title & Tk 81.33 Cr Loss Stat]`**
+  "Assalamu Alaikum. We are **Team Bhon-Doe** from North South University, and this is **Sabdhan AI** - a Bangla and Banglish scam shield for Bangladesh's mobile money users."
+
+- **`[0:10 - 0:30 | SCREEN CUE: Slide 2 - 262.1M Accounts & 8.7% Recovery Flow Diagram]`**
+  "Mobile money now powers **262.1 million accounts** across Bangladesh. Yet according to Bangladesh Bank, over **81,000 reported payment fraud cases** drained **92.6 crore taka**, and MFS victims recover **only 8.7 percent** of stolen money. Why? Because scammers attack in Bangla and Banglish over fresh burner SIMs, and cash out in under two minutes before anyone can call a hotline."
+
+---
+
+## Segment 2: How It Works & Tech (`0:30 - 2:25` | 1 Minute 55 Seconds | ~275 Words)
+
+### Beat 2A: Live Phone Scam-Shield Simulator (`0:30 - 1:15` | 45s | Abrar)
+
+- **`[0:30 - 0:50 | SCREEN CUE: Vercel App - Tab 1 "Scam Simulator" -> Click "Fake bKash Cash-In" & "Nagad PIN/OTP Trap"]`**
+  "Sabdhan AI stops theft *before* a user enters their PIN. In our live Round 1 static prototype, when a fake Cash-In or Nagad KYC threat arrives, Sabdhan checks the sender mask against official shortcodes, highlights suspicious Banglish phrases in real time, and scores the risk from 0 to 100."
+
+- **`[0:50 - 1:15 | SCREEN CUE: Click "Play Bangla Audio Warning" button -> Toggle EN/বাংলা -> Click "Official bKash Notice" (Score 4/100)]`**
+  "For low-literacy and elderly users, one tap plays a **Bangla voice warning** using the browser Web Speech API so they never have to decipher tiny English text. And notice when we click a **real bKash security notice**, the score stays at **4 out of 100** - zero false alarm, because our system understands protective advice versus coercion."
+
+### Beat 2B: 64-District Hotspot Map & Family Guardian (`1:15 - 1:50` | 35s | Anindya)
+
+- **`[1:15 - 1:32 | SCREEN CUE: Click Tab 2 "64-District Map" -> Click Faridpur (Madhukhali) & Dhaka pins]`**
+  **Anindya:** "Next, our **Bangladesh Hotspot Map** visualizes regional fraud tactics documented by CID and DMP DB - from Faridpur Madhukhali logbook harvesting to Dhaka parcel phishing links."
+
+- **`[1:32 - 1:50 | SCREEN CUE: Click Tab 3 "Family Guardian" -> Step through Steps 1 to 4]`**
+  "And with **132.4 million rural MFS accounts**, **Family Guardian Mode** bridges the urban-rural literacy gap: when a parent's phone in Cumilla blocks a fake remittance SMS, Sabdhan speaks Bangla reassurance to them and alerts their guardian in Dhaka in under 15 seconds with a one-tap safe callback."
+
+### Beat 2C: B2B Console & 10-Day Round 3 Architecture (`1:50 - 2:25` | 35s | Sayed)
+
+- **`[1:50 - 2:25 | SCREEN CUE: Click Tab 4 "B2B API & Roadmap" -> Click TXN-98412 Pubali Bank PI -> bKash -> Scroll Dec 11-20 Sprint Cards]`**
+  **Sayed:** "To comply strictly with Round 1 Rule 5.3, everything you see right now runs purely on static mock scenarios with zero backend or AI code. From **December 11 to 20**, our three-person team will build a **3-stage hybrid engine** - not a slow ChatGPT wrapper: Stage 1 normalizes Bangla and Banglish locally in under 5 milliseconds; Stage 2 runs our custom **TF-IDF plus quantized BanglaBERT ONNX** model; and Stage 3 serves a sub-50-millisecond **B2B Pre-Transaction Risk API** for MFS wallets and bank apps like Pubali Bank PI."
+
+---
+
+## Segment 3: UN Goal - SDG Impact (`2:25 - 2:45` | 20 Seconds | ~48 Words)
+
+**Speaker:** **Anindya**
+
+- **`[2:25 - 2:45 | SCREEN CUE: Slide 7 - SDG Target 8.10, Target 1.4 & Target 16.4 KPIs]`**
+  "Sabdhan AI directly advances **UN SDG Target 8.10** by expanding safe access to digital finance, and **Target 1.4** by protecting low-income savers from irreversible theft. Our measurable Round 3 targets are **over 94% scam recall**, **under 2% false alarms**, **sub-50-millisecond API scoring**, and **25,000 protected devices** in Year 1."
+
+---
+
+## Segment 4: Future Plan & Business Model (`2:45 - 3:00` | 15 Seconds | ~40 Words)
+
+**Speaker:** **Sayed**
+
+- **`[2:45 - 3:00 | SCREEN CUE: Slide 5 & 7 - ৳49/mo Family Guardian, B2B API & Telco 64-District Scale]`**
+  "We launch free on Android via university drives, monetize through **৳49/month Family Guardian** plans with **86.7% gross margin**, scale nationwide via **৳15/month telco bundles**, and partner with MFS providers and commercial banks. Thank you - stay **Sabdhan**."
+
+---
+
+## Pre-Upload Checklist (YouTube Submission)
+
+- [ ] Total runtime verified strictly `<= 3:00` (`2:55 - 2:59` ideal).
+- [ ] Visibility set to **Public** or **Unlisted** (NOT Private).
+- [ ] All 4 prototype tabs + Pitch Deck Slides 1, 2, 5, 7 shown clearly in 1080p.
+- [ ] Zero phone numbers, student IDs, or personal emails visible anywhere on screen.
