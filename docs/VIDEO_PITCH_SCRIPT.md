@@ -33,11 +33,14 @@
 
 ### Beat 2A: Live Phone Scam-Shield Simulator (`0:30 - 1:15` | 45s | Abrar)
 
-- **`[0:30 - 0:50 | SCREEN CUE: Vercel App - Tab 1 "Scam Simulator" -> Click "Fake bKash Cash-In" & "Nagad PIN/OTP Trap"]`**
-  "Sabdhan AI stops theft *before* a user enters their PIN. In our live Round 1 static prototype, when a fake Cash-In or Nagad KYC threat arrives, Sabdhan checks the sender mask against official shortcodes, highlights suspicious Banglish phrases in real time, and scores the risk from 0 to 100."
+- **`[0:30 - 0:43 | SCREEN CUE: Vercel App hero -> Live Shield Hero animation -> Click "Simulate scam wave"]`**
+  "Sabdhan AI stops theft *before* the PIN is entered. On our live prototype, green payments reach the Sabdhan core, and when I trigger a scam wave, every red packet stops at the shield."
 
-- **`[0:50 - 1:15 | SCREEN CUE: Click "Play Bangla Audio Warning" button -> Toggle EN/বাংলা -> Click "Official bKash Notice" (Score 4/100)]`**
-  "For low-literacy and elderly users, one tap plays a **Bangla voice warning** using the browser Web Speech API so they never have to decipher tiny English text. And notice when we click a **real bKash security notice**, the score stays at **4 out of 100** - zero false alarm, because our system understands protective advice versus coercion."
+- **`[0:43 - 0:58 | SCREEN CUE: Tab 1 "Scam Simulator" -> Click "Fake bKash Cash-In" & "Nagad PIN/OTP Trap"]`**
+  "When a fake Cash-In or Nagad KYC threat arrives, Sabdhan checks the sender mask against official shortcodes, highlights suspicious Banglish phrases in real time, and scores the risk from 0 to 100."
+
+- **`[0:58 - 1:15 | SCREEN CUE: Click "Play Bangla Audio Warning" button -> Toggle EN/বাংলা -> Click "Official bKash Notice" (Score 4/100)]`**
+  "For elderly users, one tap plays a **Bangla voice warning** through the browser Web Speech API. And when we click a **real bKash security notice**, the score stays at **4 out of 100**: zero false alarm."
 
 ### Beat 2B: 64-District Hotspot Map & Family Guardian (`1:15 - 1:50` | 35s | Anindya)
 
@@ -77,4 +80,5 @@
 - [ ] Total runtime verified strictly `<= 3:00` (`2:55 - 2:59` ideal).
 - [ ] Visibility set to **Public** or **Unlisted** (NOT Private).
 - [ ] All 4 prototype tabs + Pitch Deck Slides 1, 2, 5, 7 shown clearly in 1080p.
+- [ ] Live Shield Hero shown at `0:30` with one "Simulate scam wave" click (re-record this shot: `docs/sabdhan_live_broll.mp4` predates the hero).
 - [ ] Zero phone numbers, student IDs, or personal emails visible anywhere on screen.
