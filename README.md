@@ -44,7 +44,7 @@ Sabdhan AI shifts defense from **post-theft reporting (8.7% recovery)** to **pre
 | :--- | :--- | :--- | :--- |
 | **Freemium Consumer Shield** | **৳0 / month** | Mass Android MFS users | Local scam alerts + Bangla voice + 1-tap verified helplines |
 | **Family Guardian Plan** | **৳49 / month** *(or ৳499/yr)* | Urban earners protecting up to 5 relatives | **~86.7% gross margin** (৳42.50/mo), CAC ৳140-৳180, LTV ৳595 (**3.3x-4.25x LTV:CAC**) |
-| **B2B Pre-Transaction Risk API** | **৳1.5L-৳5L / mo** SaaS + **৳0.05-৳0.15 / call** | MFS operators & commercial banks | **~৳42 lakh avg ACV**, **~82% gross margin**, <50ms p95 scoring |
+| **B2B Pre-Transaction Risk API** | **৳1.5L-৳5L / mo** SaaS + **৳0.05-৳0.15 / call** | MFS operators & commercial banks | **~৳42 lakh steady-state ACV**, **~82% gross margin**, <50ms p95 scoring |
 | **Telco VAS Micro-Bundle** | **৳15 / month** *(60/40 share = ৳9 net)* | Rural & semi-urban mobile users | Zero-rated carrier billing across 64 districts |
 
 ---
