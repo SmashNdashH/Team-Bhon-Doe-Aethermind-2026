@@ -48,35 +48,35 @@ flowchart LR
 
 ---
 
-## 4. Conceptual Data Flow & Privacy-by-Design (BFIU Aligned)
+## 4. Conceptual Data Flow & Privacy-by-Design (Designed for BFIU Workflows)
 
 1. **Zero Contact-Book Harvesting:** Unlike caller-ID apps that upload personal phonebooks, Sabdhan AI inspects only the specific incoming message or target wallet check requested by the user.
 2. **Automatic Sensitive Credential Redaction:** Before any telemetry leaves the device for optional cloud verification or B2B scoring, regex guards strip 4-to-6 digit OTPs, MFS PINs, and personal NID numbers.
-3. **Hashed Identifiers:** Phone numbers and MFS wallet IDs are salted and SHA-256 hashed prior to hotspot or mule-velocity aggregation.
+3. **Keyed Hashed Identifiers:** Phone numbers and MFS wallet IDs are replaced with HMAC-SHA-256 digests under a server-held secret key (a pepper kept in an environment variable or KMS and versioned by key ID for rotation) before hotspot or mule-velocity aggregation. A plain or globally salted SHA-256 of the ~10⁹-value phone space can be brute-forced, so it is not used.
 4. **B2B Bank/MFS Integration Contract (Conceptual):** A commercial bank mobile app (e.g., Pubali Bank PI) or MFS wallet triggers `POST /v1/risk/pre-transaction` before finalizing an outbound wallet transfer, receiving `{ risk_score, risk_tier, action: "ALLOW" | "STEP_UP_VOICE_CONFIRM" | "HOLD_REVIEW", reason_codes }` in under 50 ms.
 
 ---
 
 ## 5. 10-Day Round 3 Engineering Sprint Blueprint (Dec 11 - Dec 20, 2026)
 
-Per **Section 5.1 & 5.2**, Round 3 runs from **December 11, 2026 (12:00 PM)** to **December 20, 2026 (11:59 PM)**, requiring commits on **at least 8 of 10 build days** from **every registered team member** using their own GitHub account:
+Per **Section 5.1 & 5.2**, Round 3 runs from **December 11, 2026 (12:00 PM)** to **December 20, 2026 (11:59 PM)**, requiring commits on **at least 8 of 10 build days** from **every registered team member** using their own GitHub account. Every member plans a commit on all 10 days, leaving one day of slack against the ≥8/10 rule. Each member commits from their own GitHub account, with `git config user.email` set to that account's verified or noreply address:
 - **Abrar Mohammed Tanzim Alam (NSU):** ML Pipeline, Bangla/Banglish Dataset Curation, ONNX Quantization, B2B Risk API & DevOps.
 - **Anindya Saha Ani (NSU):** FastAPI Backend, PostgreSQL/Redis Velocity & Family Guardian Engine, Integration Tests.
 - **Sayed Ashraful Islam Opin (NSU):** Live Frontend API Wiring, Bangla Voice/TTS Polish, 64-District Telemetry Map & Demo Rehearsal.
 
-| Sprint Day | Date | Milestone & Core Deliverables | Daily Commit Owners |
-| :--- | :--- | :--- | :--- |
-| **Day 1** | Dec 11 (from 12:00 PM) | Initialize `backend/` FastAPI skeleton, `/health`, Pydantic contracts, PostgreSQL + Redis Docker Compose, and curated Bangla/Banglish MFS dataset schema (synthetic + anonymized public scam patterns). | Abrar, Anindya, Opin |
-| **Day 2** | Dec 12 | Build Stage 1 Deterministic Normalizer (Unicode + phonetic Banglish normalizer, official shortcode allowlist, phishing URL & TrxID extractor) + unit test suite. | Abrar, Anindya |
-| **Day 3** | Dec 13 | Train & evaluate Stage 2 Baseline Model (TF-IDF char/word n-grams + Calibrated Linear Classifier) with confusion matrix & <2% false-positive gate on genuine bKash/Nagad SMS. | Abrar |
-| **Day 4** | Dec 14 | Fine-tune compact BanglaBERT / Distil-mBERT classifier, add phrase-level risk token attribution, and export quantized INT8 ONNX model for <25ms CPU inference. | Abrar, Anindya |
-| **Day 5** | Dec 15 | Implement Stage 3 Policy Engine + Redis velocity checks + `/v1/analyze-sms` and `/v1/risk/pre-transaction` endpoints + OpenAPI docs. | Anindya, Opin |
-| **Day 6** | Dec 16 | Build Family Guardian escalation API (linked parent-guardian pairing, critical alert triggers, safe-callback action log) + PostgreSQL migrations. | Anindya, Opin |
-| **Day 7** | Dec 17 | Wire React frontend (Simulator, District Hotspot Map, Family Guardian, B2B Console) to live FastAPI endpoints with graceful offline fallback. | Opin, Anindya |
-| **Day 8** | Dec 18 | Add Bangla audio pre-recorded/TTS fallback, 64-district anonymized cluster aggregation endpoint, and live ablation toggle (Rules-Only vs. Full Hybrid AI) for judge proof. | Opin, Abrar |
-| **Day 9** | Dec 19 | Adversarial Banglish typo stress tests, load testing (<50ms p95 latency target), GitHub Actions CI verification, staging deployment, and bug bash. | Abrar, Anindya, Opin |
-| **Day 10** | Dec 20 (until 11:59 PM) | Core product freeze, end-to-end rehearsal of Demo Day 20-minute panel script (8m demo + 5m business + 5m Q&A), backup 1080p demo recording. | Abrar, Anindya, Opin |
-| **Demo Day** | Dec 21 | **10:00 AM - 12:30 PM:** Onsite setup, final integration & UI polish at BRAC University Multipurpose Hall. **02:00 PM:** Final Submission & Strict Code Freeze. | All 3 Members |
+| Sprint Day | Date | Milestone & Core Deliverables | Abrar | Anindya | Sayed |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Day 1** | Dec 11 (from 12:00 PM) | Initialize `backend/` FastAPI skeleton, `/health`, Pydantic contracts, PostgreSQL + Redis Docker Compose, and curated Bangla/Banglish MFS dataset schema (synthetic + anonymized public scam patterns). | Dataset schema + 50 seed labelled SMS | FastAPI skeleton, `/health`, Docker Compose | Frontend API client stub + env config |
+| **Day 2** | Dec 12 | Build Stage 1 Deterministic Normalizer (Unicode + phonetic Banglish normalizer, official shortcode allowlist, phishing URL & TrxID extractor) + unit test suite. | Stage 1 normalizer + shortcode allowlist | Normalizer unit tests | Label 100 Banglish SMS for the corpus |
+| **Day 3** | Dec 13 | Train & evaluate Stage 2 Baseline Model (TF-IDF char/word n-grams + Calibrated Linear Classifier) with confusion matrix & <2% false-positive gate on genuine bKash/Nagad SMS. | TF-IDF baseline + <2% FP gate | Pydantic contracts for `/v1/analyze-sms` | Simulator renders API-shaped verdicts from fixtures |
+| **Day 4** | Dec 14 | Fine-tune compact BanglaBERT / Distil-mBERT classifier, add phrase-level risk token attribution, and export quantized INT8 ONNX model for <25ms CPU inference. | BanglaBERT fine-tune + INT8 ONNX export | ONNX inference wrapper + latency test | 50-case adversarial Banglish test set |
+| **Day 5** | Dec 15 | Implement Stage 3 Policy Engine + Redis velocity checks + `/v1/analyze-sms` and `/v1/risk/pre-transaction` endpoints + OpenAPI docs. | Model card + evaluation report | Stage 3 policy, Redis velocity, both endpoints | Typed fetch client + loading/error states |
+| **Day 6** | Dec 16 | Build Family Guardian escalation API (linked parent-guardian pairing, critical alert triggers, safe-callback action log) + PostgreSQL migrations. | Pre-transaction reason codes | Family Guardian API + migrations | Guardian view wired to the API |
+| **Day 7** | Dec 17 | Wire React frontend (Simulator, District Hotspot Map, Family Guardian, B2B Console) to live FastAPI endpoints with graceful offline fallback. | HMAC-SHA-256 identifier module + key-rotation test | Integration tests | All 4 views on the live API with offline fallback |
+| **Day 8** | Dec 18 | Add Bangla audio pre-recorded/TTS fallback, 64-district anonymized cluster aggregation endpoint, and live ablation toggle (Rules-Only vs. Full Hybrid AI) for judge proof. | Rules-vs-hybrid ablation endpoint | District aggregation endpoint | Live map data + Bangla audio fallback polish |
+| **Day 9** | Dec 19 | Adversarial Banglish typo stress tests, load testing (<50ms p95 latency target), GitHub Actions CI verification, staging deployment, and bug bash. | Load test (<50 ms p95) | Backend CI jobs + bug bash | Adversarial UI QA + accessibility pass |
+| **Day 10** | Dec 20 (until 11:59 PM) | Core product freeze, end-to-end rehearsal of Demo Day 20-minute panel script (8m demo + 5m business + 5m Q&A), backup 1080p demo recording. | Demo ML segment + freeze checks | Backup demo recording | Panel rehearsal + final UI polish |
+| **Demo Day** | Dec 21 | **10:00 AM - 12:30 PM:** Onsite setup, final integration & UI polish at BRAC University Multipurpose Hall. **02:00 PM:** Final Submission & Strict Code Freeze. | Onsite | Onsite | Onsite |
 
 ---
 

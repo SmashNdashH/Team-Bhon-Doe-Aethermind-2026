@@ -785,7 +785,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'ai',
     title: 'FastAPI Core + Docker DB + Synthetic Corpus',
     detail: 'Initialize backend/ FastAPI skeleton, /health, PostgreSQL + Redis containers, and Bangla/Banglish MFS dataset schema.',
-    owners: 'Abrar, Anindya, Sayed',
+    lead: 'All 3',
+    commits: {
+      Abrar: 'Dataset schema + 50 seed labelled SMS',
+      Anindya: 'FastAPI skeleton, /health, Docker Compose',
+      Sayed: 'Frontend API client stub + env config',
+    },
   },
   {
     day: 'Day 2',
@@ -793,7 +798,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'ai',
     title: 'Stage 1 Bangla/Banglish Normalizer & Allowlist',
     detail: 'Build Unicode zero-width stripper, phonetic Banglish normalizer, official shortcode registry, and phishing URL parser.',
-    owners: 'Abrar, Anindya',
+    lead: 'Abrar',
+    commits: {
+      Abrar: 'Stage 1 normalizer + shortcode allowlist',
+      Anindya: 'Normalizer unit tests',
+      Sayed: 'Label 100 Banglish SMS for the corpus',
+    },
   },
   {
     day: 'Day 3',
@@ -801,7 +811,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'ai',
     title: 'Stage 2 TF-IDF Baseline & FP Gate (<2%)',
     detail: 'Train calibrated char/word n-gram linear baseline with confusion matrix & strict zero-false-alarm test on official notices.',
-    owners: 'Abrar',
+    lead: 'Abrar',
+    commits: {
+      Abrar: 'TF-IDF baseline + <2% FP gate',
+      Anindya: 'Pydantic contracts for /v1/analyze-sms',
+      Sayed: 'Simulator renders API-shaped verdicts from fixtures',
+    },
   },
   {
     day: 'Day 4',
@@ -809,7 +824,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'ai',
     title: 'BanglaBERT INT8 ONNX + Token Attribution',
     detail: 'Fine-tune compact BanglaBERT/Distil-mBERT, export quantized INT8 ONNX (<25ms CPU), and emit phrase-level highlight spans.',
-    owners: 'Abrar, Anindya',
+    lead: 'Abrar',
+    commits: {
+      Abrar: 'BanglaBERT fine-tune + INT8 ONNX export',
+      Anindya: 'ONNX inference wrapper + latency test',
+      Sayed: '50-case adversarial Banglish test set',
+    },
   },
   {
     day: 'Day 5',
@@ -817,7 +837,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'api',
     title: 'Stage 3 Velocity Policy & Pre-Tx Risk API',
     detail: 'Implement Redis sliding-window mule velocity counters and live /v1/analyze-sms & /v1/risk/pre-transaction endpoints.',
-    owners: 'Anindya, Sayed',
+    lead: 'Anindya',
+    commits: {
+      Abrar: 'Model card + evaluation report',
+      Anindya: 'Stage 3 policy, Redis velocity, both endpoints',
+      Sayed: 'Typed fetch client + loading/error states',
+    },
   },
   {
     day: 'Day 6',
@@ -825,7 +850,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'api',
     title: 'Family Guardian Pairing & Escalation Relay',
     detail: 'Build parent-guardian pairing tokens, <=15s critical escalation notifications, and safe-callback audit logs.',
-    owners: 'Anindya, Sayed',
+    lead: 'Anindya',
+    commits: {
+      Abrar: 'Pre-transaction reason codes',
+      Anindya: 'Family Guardian API + migrations',
+      Sayed: 'Guardian view wired to the API',
+    },
   },
   {
     day: 'Day 7',
@@ -833,7 +863,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'api',
     title: 'Full-Stack React UI <-> FastAPI Wiring',
     detail: 'Connect all 4 Round 1 Dhaka Guard views to live endpoints with graceful offline heuristic fallback.',
-    owners: 'Sayed, Anindya',
+    lead: 'Sayed',
+    commits: {
+      Abrar: 'HMAC-SHA-256 identifier module + key-rotation test',
+      Anindya: 'Integration tests',
+      Sayed: 'All 4 views on the live API with offline fallback',
+    },
   },
   {
     day: 'Day 8',
@@ -841,7 +876,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'polish',
     title: '64-District Telemetry & Ablation Proof Toggle',
     detail: 'Add anonymized district aggregation and Rules-Only vs. Hybrid AI ablation switch for Demo Day judges.',
-    owners: 'Sayed, Abrar',
+    lead: 'Sayed',
+    commits: {
+      Abrar: 'Rules-vs-hybrid ablation endpoint',
+      Anindya: 'District aggregation endpoint',
+      Sayed: 'Live map data + Bangla audio fallback polish',
+    },
   },
   {
     day: 'Day 9',
@@ -849,7 +889,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'polish',
     title: 'Adversarial Typo Stress & <50ms Load Test',
     detail: 'Run Banglish obfuscation fuzzing, 200-RPS p95 latency verification, GitHub Actions CI, and bug bash.',
-    owners: 'Abrar, Anindya, Sayed',
+    lead: 'All 3',
+    commits: {
+      Abrar: 'Load test (<50 ms p95)',
+      Anindya: 'Backend CI jobs + bug bash',
+      Sayed: 'Adversarial UI QA + accessibility pass',
+    },
   },
   {
     day: 'Day 10',
@@ -857,7 +902,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'polish',
     title: 'Core Freeze & 20-Min Panel Rehearsal',
     detail: 'Lock core features, drill 8m demo + 5m business + 5m Q&A slot, and verify backup 1080p demo.',
-    owners: 'Abrar, Anindya, Sayed',
+    lead: 'All 3',
+    commits: {
+      Abrar: 'Demo ML segment + freeze checks',
+      Anindya: 'Backup demo recording',
+      Sayed: 'Panel rehearsal + final UI polish',
+    },
   },
   {
     day: 'Demo Day',
@@ -865,6 +915,7 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'polish',
     title: 'BRACU Onsite Setup & Final Code Freeze',
     detail: '10:00 AM - 12:30 PM workstation polish at BRAC University Multipurpose Hall; strict Code Freeze at 2:00 PM sharp.',
-    owners: 'Team Bhon-Doe (All 3)',
+    lead: 'All 3',
+    commits: {},
   },
 ]
