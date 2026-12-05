@@ -22,6 +22,7 @@ test('deck, research, README and console agree', () => {
   assert.ok(mr.includes('৳3.41 crore to ৳4.79 crore') && mr.includes('~$285K to $400K'))
   for (const s of ['৳24 lakh pilot ACV', '৳36 lakh full-contract ACV', '৳42 lakh steady-state ACV'])
     assert.ok(mr.includes(s), s)
+  assert.ok(!mr.includes('Average Monthly Revenue per B2B Client'), '৳42L is steady-state, not an average')
   for (const [name, t] of Object.entries({ deck, mr, readme, b2bView }))
     for (const s of ['2.67', '4.56', '$222K', '$380K', 'COST STAYS AT', 'Avg ACV', 'avg ACV', '৳30 lakh'])
       assert.ok(!t.includes(s), `${name}: ${s}`)

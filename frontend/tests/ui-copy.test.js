@@ -20,6 +20,8 @@ test('map tab label and derived sprint count', () => {
   assert.match(readRepoFile('frontend/src/App.jsx'), /labelEn: 'District Hotspot Map',\s*labelBn: 'জেলা হটস্পট ম্যাপ'/)
   const b2b = readRepoFile('frontend/src/components/B2BConsoleRoadmapView.jsx')
   assert.ok(b2b.includes('`All (${ROUND3_SPRINT_DAYS.length})`') && b2b.includes('HMAC-SHA-256'))
+  // Keyed hashing happens server-side, so the note must not promise that no phone number is uploaded.
+  assert.ok(!b2b.includes('কোনো ফোন নম্বর'), 'Bangla privacy note contradicts server-side HMAC')
 })
 
 test('Round 1 badge wraps instead of truncating', () => {

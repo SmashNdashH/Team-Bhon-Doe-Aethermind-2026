@@ -16,4 +16,5 @@ test('ARCHITECTURE_PLAN has per-member columns, keyed hashing, one display name'
   assert.ok(doc.includes('HMAC-SHA-256') && !doc.includes('salted and SHA-256 hashed'))
   assert.equal((doc.match(/Opin/g) || []).length, (doc.match(/Islam Opin/g) || []).length)
   assert.match(doc, /git config user\.email/)
+  assert.ok(doc.includes('two days of slack') && !doc.includes('one day of slack'), '10 planned vs 8 required = 2 days slack')
 })

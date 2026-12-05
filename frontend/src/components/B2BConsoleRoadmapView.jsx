@@ -160,7 +160,7 @@ export default function B2BConsoleRoadmapView({ lang }) {
               <Lock className="w-4 h-4 text-shield-emerald shrink-0 mt-0.5" aria-hidden="true" />
               <p className="font-bangla">
                 {isBn
-                  ? 'গোপনীয়তা সুরক্ষা (পরিকল্পিত): কোনো ফোন নম্বর বা কন্টাক্ট বুক আপলোড নয়; সার্ভারে রাখা গোপন কী দিয়ে HMAC-SHA-256 হ্যাশড ওয়ালেট আইডি ও পিন-মুক্ত টেলিমেট্রি।'
+                  ? 'গোপনীয়তা সুরক্ষা (পরিকল্পিত): কোনো কন্টাক্ট বুক আপলোড নয়; ফোন নম্বর ও ওয়ালেট আইডি সার্ভারে রাখা গোপন কী দিয়ে HMAC-SHA-256 হ্যাশ করা হবে, সাথে পিন-মুক্ত টেলিমেট্রি।'
                   : 'Privacy by design (planned): keyed HMAC-SHA-256 wallet IDs, automatic PIN/OTP redaction and zero phonebook harvesting, designed for BFIU reporting workflows.'}
               </p>
             </div>

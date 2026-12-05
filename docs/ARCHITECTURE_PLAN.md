@@ -59,7 +59,7 @@ flowchart LR
 
 ## 5. 10-Day Round 3 Engineering Sprint Blueprint (Dec 11 - Dec 20, 2026)
 
-Per **Section 5.1 & 5.2**, Round 3 runs from **December 11, 2026 (12:00 PM)** to **December 20, 2026 (11:59 PM)**, requiring commits on **at least 8 of 10 build days** from **every registered team member** using their own GitHub account. Every member plans a commit on all 10 days, leaving one day of slack against the ≥8/10 rule. Each member commits from their own GitHub account, with `git config user.email` set to that account's verified or noreply address:
+Per **Section 5.1 & 5.2**, Round 3 runs from **December 11, 2026 (12:00 PM)** to **December 20, 2026 (11:59 PM)**, requiring commits on **at least 8 of 10 build days** from **every registered team member** using their own GitHub account. Every member plans a commit on all 10 days, leaving two days of slack against the ≥8/10 rule, and sets `git config user.email` to that account's verified or noreply address:
 - **Abrar Mohammed Tanzim Alam (NSU):** ML Pipeline, Bangla/Banglish Dataset Curation, ONNX Quantization, B2B Risk API & DevOps.
 - **Anindya Saha Ani (NSU):** FastAPI Backend, PostgreSQL/Redis Velocity & Family Guardian Engine, Integration Tests.
 - **Sayed Ashraful Islam Opin (NSU):** Live Frontend API Wiring, Bangla Voice/TTS Polish, 64-District Telemetry Map & Demo Rehearsal.

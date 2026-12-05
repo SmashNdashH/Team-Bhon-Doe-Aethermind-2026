@@ -20,6 +20,7 @@ test('README licences, disclosure and non-affiliation', () => {
   const r = readRepoFile('README.md')
   assert.ok(r.includes('MIT / BSD-2-Clause / ISC') && r.includes(NON_AFFILIATION_EN) && !r.includes('64-District'))
   assert.ok(!r.includes('Live Phone Scam-Shield') && !r.includes('live walkthrough'))
+  assert.ok(!r.includes('demonstrating zero false alarm'), 'README overclaims zero false alarm')
   assert.match(r, /Claude Code:.*\n.*review-driven fixes/)
 })
 

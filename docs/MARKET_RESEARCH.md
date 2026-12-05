@@ -176,7 +176,7 @@ Existing defenses in Bangladesh fall into five fragmented buckets, leaving users
 | :--- | :--- | :--- |
 | **Base SaaS License** | **৳2,00,000 / month** (mid-tier avg) | Dedicated VPC / on-prem container deployment + BFIU audit telemetry |
 | **Usage Fee (2M scored txns/mo @ ৳0.075 avg)** | **৳1,50,000 / month** | Pre-transaction velocity + mule cluster + scam-phrase correlation |
-| **Average Monthly Revenue per B2B Client** | **৳3,50,000 / month** (**৳42 lakh ACV**) | Range: ৳24 lakh to ৳60 lakh ACV depending on transaction volume |
+| **Steady-State Monthly Revenue per B2B Client (full volume)** | **৳3,50,000 / month** (**৳42 lakh steady-state ACV**) | Range: ৳24 lakh to ৳60 lakh ACV depending on transaction volume |
 | **Dedicated Cloud/Infra + Support Cost / Client** | **-৳63,000 / month** | ~18% COGS for dedicated high-availability CPU nodes & integration support |
 | **B2B Gross Margin** | **~82%** (**৳2,87,000 / mo**) | High operating leverage after core engine build |
 

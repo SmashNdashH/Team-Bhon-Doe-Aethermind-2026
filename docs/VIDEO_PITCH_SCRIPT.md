@@ -11,7 +11,7 @@
 
 ## Pacing & Production Summary
 
-- **Target Speaking Pace:** ~145 words per minute (419 spoken words total, ~2:53 at 145 wpm).
+- **Target Speaking Pace:** ~145 words per minute (420 spoken words total, ~2:54 at 145 wpm).
 - **Video Recording Format:** 1080p 30fps screen-capture B-roll of the deployed Vercel prototype + optional small speaker webcam corner or clean voiceover + slide inserts.
 - **Section 7.2 Transparency Note:** If any AI voiceover, thumbnail, or visual asset is used in the final edited video, place a clear visible label/watermark on screen and list the tool in the YouTube description and `README.md`.
 
@@ -29,7 +29,7 @@
 
 ---
 
-## Segment 2: How It Works & Tech (`0:30 - 2:25` | 1 Minute 55 Seconds | 263 Words)
+## Segment 2: How It Works & Tech (`0:30 - 2:25` | 1 Minute 55 Seconds | 264 Words)
 
 ### Beat 2A: Phone Scam-Shield Simulator (`0:30 - 1:15` | 45s | Abrar)
 
@@ -45,7 +45,7 @@
   **Anindya:** "Next, our **Bangladesh Hotspot Map** visualizes regional fraud tactics documented by CID and DMP DB - from Faridpur Madhukhali logbook harvesting to Dhaka parcel phishing links."
 
 - **`[1:32 - 1:50 | SCREEN CUE: Click Tab 3 "Family Guardian" -> Step through Steps 1 to 4]`**
-  "And with **132.4 million rural MFS accounts**, **Family Guardian Mode** bridges the urban-rural literacy gap: when a parent's phone in Cumilla blocks a fake remittance SMS, Sabdhan speaks Bangla reassurance to them and alerts their guardian in Dhaka in under 15 seconds with a one-tap safe callback."
+  "And with **132.4 million rural MFS accounts**, **Family Guardian Mode** bridges the urban-rural literacy gap: when a parent's phone in Cumilla blocks a fake remittance SMS, Sabdhan is designed to speak Bangla reassurance and alert their guardian in Dhaka in under 15 seconds with a one-tap safe callback."
 
 ### Beat 2C: B2B Console & 10-Day Round 3 Architecture (`1:50 - 2:25` | 35s | Sayed)
 
@@ -74,7 +74,7 @@
 
 ## Pre-Upload Checklist (YouTube Submission)
 
-- [ ] Total runtime verified strictly `<= 3:00` (`2:55 - 2:59` ideal).
+- [ ] Total runtime verified strictly `<= 3:00` (`2:50 - 2:55` target).
 - [ ] Visibility set to **Public** or **Unlisted** (NOT Private).
 - [ ] All 4 prototype tabs + Pitch Deck Slides 1, 2, 5, 7 shown clearly in 1080p.
 - [ ] Zero phone numbers, student IDs, or personal emails visible anywhere on screen.
