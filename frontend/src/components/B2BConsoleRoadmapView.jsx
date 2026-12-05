@@ -64,7 +64,7 @@ export default function B2BConsoleRoadmapView({ lang }) {
               <p className="text-sm font-mono font-bold text-white">86.7%</p>
             </div>
             <div className="rounded-xl bg-black/40 border border-emerald-500/20 px-3 py-2">
-              <p className="text-[10px] font-mono text-emerald-200/70">B2B Avg ACV</p>
+              <p className="text-[10px] font-mono text-emerald-200/70">B2B Steady-State ACV</p>
               <p className="text-sm font-mono font-bold text-signal-amber">৳42L / yr</p>
             </div>
             <div className="rounded-xl bg-black/40 border border-emerald-500/20 px-3 py-2">
