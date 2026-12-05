@@ -11,6 +11,8 @@ docs/VIDEO_PITCH_SCRIPT.md
 *.m4a
 *.wav
 *.mp3
+# Local archived UI demos kept outside public repo
+frontend_demo_archive/
 # Downloaded social-media images kept locally
 /*_n.png
 .claude/
