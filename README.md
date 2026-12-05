@@ -79,9 +79,9 @@ Per **Section 7.2** of the Aethermind 2026 Official Rulebook, Team Bhon-Doe expl
 
 ### 6.1 AI Assistance Tools Used (Round 1 UI Mockup & Documentation)
 - **Google Antigravity (Gemini):** Assisted with verified web research synthesis, `docs/MARKET_RESEARCH.md`, `docs/ARCHITECTURE_PLAN.md`, Vite/React/Tailwind repository scaffolding, compliance verification, and Vercel deployment checks.
-- **Anthropic Claude Code:** Assisted with static React frontend UI craftsmanship (`frontend/src/App.jsx`, `frontend/src/index.css`, `frontend/src/data/mockScenarios.js`, `frontend/src/components/**`), including the Live Shield Hero scenes (`ShieldGridScene.jsx`, `SiliconShieldScene.jsx`) and their updates to this README, `docs/pitch_deck.html` and `docs/VIDEO_PITCH_SCRIPT.md`.
+- **Anthropic Claude Code:** Assisted with static React frontend UI craftsmanship (`frontend/src/App.jsx`, `frontend/src/index.css`, `frontend/src/data/mockScenarios.js`, `frontend/src/components/**`), including the Live Shield Hero scenes (`ShieldGridScene.jsx`, `SiliconShieldScene.jsx`) and their updates to this README, `docs/pitch_deck.html`, and local pitch script notes.
   - Also assisted with review-driven fixes to prototype copy, mock data, accessibility, the pitch deck, the pitch script, market-research numbers and the Round 3 plan.
-- **OpenAI Codex:** Assisted with Lean Canvas pitch deck layout (`docs/pitch_deck.html`) and timed 3-minute pitch script drafting (`docs/VIDEO_PITCH_SCRIPT.md`).
+- **OpenAI Codex:** Assisted with Lean Canvas pitch deck layout (`docs/pitch_deck.html`) and local 3-minute pitch script drafting.
 - *Note:* Zero generative AI APIs or trained ML models are executed inside the Round 1 web application. Any AI-assisted visual or video assets used in the pitch are clearly labeled per Section 7.2.
 
 ### 6.2 Browser & Public Web APIs Used in Round 1
@@ -110,7 +110,6 @@ Team-Bhon-Doe-Aethermind-2026/
 |   |-- ARCHITECTURE_PLAN.md                  # 3-Stage Hybrid Blueprint & Day 1-10 Round 3 Sprint (Dec 11-20)
 |   |-- MARKET_RESEARCH.md                    # Cited Bangladesh Bank, BFIU, CID, BBS, GSMA & BDT Unit Economics
 |   |-- Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf # Exact 7-slide 16:9 Lean Canvas & Pitch Deck (0 overflow)
-|   |-- VIDEO_PITCH_SCRIPT.md                 # Exact 3-minute Section 3.3 timed YouTube script (Abrar/Anindya/Sayed)
 |   |-- pitch_deck.html                       # Reproducible HTML/SVG source for the 7-slide PDF deck
 |   `-- sabdhan_live_broll.mp4                # 1080p 30fps prototype walkthrough B-roll for the pitch video
 `-- frontend/                                 # Static Round 1 UI prototype ONLY (zero backend/AI calls)
@@ -158,7 +157,7 @@ npm --prefix frontend run preview
 | Deliverable | Live Public Link / Status |
 | :--- | :--- |
 | **01 Lean Canvas / Pitch Deck (Max 7 Slides, Google Drive PDF)** | *Pending Google Drive "Anyone with the link" URL* (Repo PDF: [docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf)) |
-| **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | *Pending YouTube Public/Unlisted URL* (Script: [docs/VIDEO_PITCH_SCRIPT.md](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/VIDEO_PITCH_SCRIPT.md) · B-Roll: [docs/sabdhan_live_broll.mp4](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/sabdhan_live_broll.mp4)) |
+| **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | *Pending YouTube Public/Unlisted URL* (B-Roll: [docs/sabdhan_live_broll.mp4](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/sabdhan_live_broll.mp4)) |
 | **03 Public GitHub Repository (Created >= Nov 25, 2026)** | https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026 *(Public MIT · Created Dec 5, 2026 · Static Round 1 UI + Docs Only)* |
 | **04 Deployed Frontend Prototype (Vercel)** | https://sabdhan-ai.vercel.app *(Live Vercel Deployment · Auto-builds `frontend/` via `vercel.json`)* |
 
