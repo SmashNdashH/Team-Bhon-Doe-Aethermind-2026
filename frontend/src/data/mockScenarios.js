@@ -39,6 +39,8 @@ export const VERIFIED_HELPLINES = [
   },
 ]
 
+export const GUARDIAN_SCENARIO_ID = 'elderly-parent-sms'
+
 export const SCAM_SCENARIOS = [
   {
     id: 'bkash-fake-cashin',
@@ -47,7 +49,7 @@ export const SCAM_SCENARIOS = [
     category: 'Forged SMS + Refund Pressure',
     categoryBn: 'ভুয়া এসএমএস ও ফেরত চাপ',
     provider: 'bKash',
-    sender: '+8801711-000492',
+    sender: '+88017XX-XXX492',
     senderVerified: false,
     senderLabel: 'UNMASKED PERSONAL SIM',
     senderLabelBn: 'ব্যক্তিগত সিম (অফিসিয়াল নয়)',
@@ -56,7 +58,7 @@ export const SCAM_SCENARIOS = [
     riskLevel: 'CRITICAL',
     smsLang: 'en',
     smsText:
-      'Cash In Tk 5,000.00 from 01711-000492 successful. Fee Tk 0.00. Balance Tk 12,480.50. TrxID 9X4K2M1P. Bhul kore pathaisi bhai, amar ma hospital e, ekhon e 01819-000631 e ferot den please.',
+      'Cash In Tk 5,000.00 from 017XX-XXX492 successful. Fee Tk 0.00. Balance Tk 12,480.50. TrxID 9X4K2M1P. Bhul kore pathaisi bhai, amar ma hospital e, ekhon e 018XX-XXX631 e ferot den please.',
     highlights: [
       {
         phrase: 'Cash In Tk 5,000.00',
@@ -71,7 +73,7 @@ export const SCAM_SCENARIOS = [
         reasonBn: 'আসল ব্যালেন্স দেখার আগেই তাড়াহুড়ো করানোর আবেগী ফাঁদ',
       },
       {
-        phrase: '01819-000631 e ferot den',
+        phrase: '018XX-XXX631 e ferot den',
         type: 'danger',
         reasonEn: 'Requests Send Money to a DIFFERENT mule wallet number',
         reasonBn: 'ভিন্ন একটি মিউল নম্বরে টাকা ফেরত পাঠানোর চাপ',
@@ -100,7 +102,7 @@ export const SCAM_SCENARIOS = [
         labelEn: 'Sender Mask Check',
         labelBn: 'প্রেরক মাস্ক যাচাই',
         status: 'FAIL',
-        detailEn: 'Sender +8801711-000492 does not match verified mask "bKash".',
+        detailEn: 'Sender +88017XX-XXX492 does not match verified mask "bKash".',
         detailBn: 'প্রেরক নম্বরটি অফিসিয়াল "bKash" মাস্কের সাথে মেলেনি।',
       },
       {
@@ -128,7 +130,7 @@ export const SCAM_SCENARIOS = [
     category: 'Fake KYC Suspension Call',
     categoryBn: 'ভুয়া কেওয়াইসি বন্ধের ভয়',
     provider: 'Nagad',
-    sender: '+8801912-000814',
+    sender: '+88019XX-XXX814',
     senderVerified: false,
     senderLabel: 'UNMASKED PERSONAL SIM',
     senderLabelBn: 'ব্যক্তিগত সিম (অফিসিয়াল নয়)',
@@ -137,7 +139,7 @@ export const SCAM_SCENARIOS = [
     riskLevel: 'CRITICAL',
     smsLang: 'en',
     smsText:
-      'NAGAD SECURITY ALERT: Apnar Nagad account eKYC update na korle 2 ghontay bondho hoye jabe. Verify korte ekhon e 01912-000814 call korun ebong 6 digit OTP bolun.',
+      'NAGAD SECURITY ALERT: Apnar Nagad account eKYC update na korle 2 ghontay bondho hoye jabe. Verify korte ekhon e 019XX-XXX814 call korun ebong 6 digit OTP bolun.',
     highlights: [
       {
         phrase: '2 ghontay bondho hoye jabe',
@@ -146,7 +148,7 @@ export const SCAM_SCENARIOS = [
         reasonBn: 'আতঙ্ক তৈরি করতে ২ ঘণ্টায় অ্যাকাউন্ট বন্ধের মিথ্যা সময়সীমা',
       },
       {
-        phrase: '01912-000814 call korun',
+        phrase: '019XX-XXX814 call korun',
         type: 'danger',
         reasonEn: 'Fake helpline number; official Nagad helpline is 16167 only',
         reasonBn: 'ভুয়া হেল্পলাইন নম্বর; নগদের একমাত্র অফিসিয়াল হেল্পলাইন ১৬১৬৭',
@@ -165,12 +167,12 @@ export const SCAM_SCENARIOS = [
     actionsEn: [
       'NEVER share your 6-digit OTP or 4/5-digit PIN with anyone.',
       'Hang up immediately and dial only official 16167 if you need Nagad support.',
-      'If you already shared an OTP, reset your PIN via *167# within 30 seconds.',
+      'If you already shared an OTP, reset your PIN via *167# immediately and call Nagad on 16167.',
     ],
     actionsBn: [
       'কখনোই আপনার ৬ সংখ্যার ওটিপি বা গোপন পিন কাউকে বলবেন না।',
       'সাথে সাথে কল কেটে দিন এবং প্রয়োজনে শুধুমাত্র ১৬১৬৭ নম্বরে কল করুন।',
-      'ভুলবশত ওটিপি বলে ফেললে ৩০ সেকেন্ডের মধ্যে *১৬৭# থেকে পিন পরিবর্তন করুন।',
+      'ভুলবশত ওটিপি বলে ফেললে সাথে সাথে *১৬৭# থেকে পিন পরিবর্তন করুন এবং ১৬১৬৭ নম্বরে কল করুন।',
     ],
     voiceScriptBn:
       'জরুরি সতর্কতা! এটি নগদের পিন এবং ওটিপি চুরির প্রতারণা। নগদ কর্তৃপক্ষ কখনোই অ্যাকাউন্ট বন্ধের ভয় দেখিয়ে ওটিপি চায় না। কাউকে ওটিপি বা পিন বলবেন না।',
@@ -181,7 +183,7 @@ export const SCAM_SCENARIOS = [
         labelEn: 'Helpline Allowlist',
         labelBn: 'হেল্পলাইন যাচাই',
         status: 'FAIL',
-        detailEn: 'Number 01912-000814 conflicts with official Nagad 16167.',
+        detailEn: 'Number 019XX-XXX814 conflicts with official Nagad 16167.',
         detailBn: 'নম্বরটি নগদের অফিসিয়াল ১৬১৬৭ হেল্পলাইনের সাথে মেলেনি।',
       },
       {
@@ -209,7 +211,7 @@ export const SCAM_SCENARIOS = [
     category: 'Advance-Fee Prize Scam',
     categoryBn: 'অগ্রিম ফি প্রতারণা',
     provider: 'bKash',
-    sender: '+8801614-000729',
+    sender: '+88016XX-XXX729',
     senderVerified: false,
     senderLabel: 'UNMASKED PERSONAL SIM',
     senderLabelBn: 'ব্যক্তিগত সিম (অফিসিয়াল নয়)',
@@ -290,7 +292,7 @@ export const SCAM_SCENARIOS = [
     category: 'Lookalike Domain + PIN Harvest',
     categoryBn: 'নকল ওয়েবসাইট ও পিন চুরি',
     provider: 'Courier / bKash',
-    sender: '+8801833-000519',
+    sender: '+88018XX-XXX519',
     senderVerified: false,
     senderLabel: 'UNMASKED PERSONAL SIM',
     senderLabelBn: 'ব্যক্তিগত সিম (অফিসিয়াল নয়)',
@@ -299,7 +301,7 @@ export const SCAM_SCENARIOS = [
     riskLevel: 'HIGH',
     smsLang: 'en',
     smsText:
-      'RedX Parcel #BD8841 customs e atke geche. Delivery pete 48 Tk fee dite click korun: http://bkash-parcel-verify.xyz/pin-confirm',
+      'RedX Parcel #BD8841 customs e atke geche. Delivery pete 48 Tk fee dite click korun: http://bkash-parcel-verify[.]xyz/pin-confirm',
     highlights: [
       {
         phrase: '48 Tk fee dite click korun',
@@ -308,7 +310,7 @@ export const SCAM_SCENARIOS = [
         reasonBn: 'মাত্র ৪৮ টাকার সামান্য ফির লোভ দেখিয়ে লিংকে ক্লিক করানোর ফাঁদ',
       },
       {
-        phrase: 'http://bkash-parcel-verify.xyz/pin-confirm',
+        phrase: 'http://bkash-parcel-verify[.]xyz/pin-confirm',
         type: 'danger',
         reasonEn: 'Unencrypted HTTP .xyz lookalike domain stealing MFS wallet PIN & OTP',
         reasonBn: 'নকল .xyz ওয়েবসাইট যা বিকাশ পেমেন্টের ছদ্মবেশে পিন ও ওটিপি চুরি করে',
@@ -337,8 +339,8 @@ export const SCAM_SCENARIOS = [
         labelEn: 'URL & Domain Guard',
         labelBn: 'লিংক ও ডোমেইন যাচাই',
         status: 'FAIL',
-        detailEn: 'Domain bkash-parcel-verify.xyz is non-HTTPS & brand-spoofed.',
-        detailBn: 'bkash-parcel-verify.xyz একটি ভুয়া নকল ডোমেইন।',
+        detailEn: 'Domain bkash-parcel-verify[.]xyz is non-HTTPS & brand-spoofed.',
+        detailBn: 'bkash-parcel-verify[.]xyz একটি ভুয়া নকল ডোমেইন।',
       },
       {
         stage: 'Stage 2',
@@ -390,9 +392,9 @@ export const SCAM_SCENARIOS = [
       },
     ],
     explanationEn:
-      'Verified Safe Message (Risk Score 4/100). Proves Sabdhan AI does NOT false-alarm just because keywords like "PIN", "OTP", or "bKash" appear: Stage 1 confirms the official sender mask and Stage 2 distinguishes protective advice from coercion.',
+      'Verified Safe Message (Risk Score 4/100). Illustrates how Sabdhan AI is designed not to false-alarm just because keywords like "PIN", "OTP", or "bKash" appear: Stage 1 will confirm the official sender mask and Stage 2 will separate protective advice from coercion.',
     explanationBn:
-      'সম্পূর্ণ নিরাপদ অফিসিয়াল বার্তা (ঝুঁকি স্কোর ৪/১০০)। শুধু "PIN" বা "OTP" শব্দ থাকলেই সাবধান এআই ভুল সতর্কতা দেয় না: এটি যাচাইকৃত প্রেরক ও সচেতনতামূলক অর্থ আলাদাভাবে বুঝতে পারে।',
+      'সম্পূর্ণ নিরাপদ অফিসিয়াল বার্তা (ঝুঁকি স্কোর ৪/১০০)। শুধু "PIN" বা "OTP" শব্দ থাকলেই যেন ভুল সতর্কতা না আসে, সাবধান এআই সেভাবেই তৈরি হচ্ছে: যাচাইকৃত প্রেরক ও সচেতনতামূলক অর্থ আলাদাভাবে বিবেচনা করা হবে।',
     actionsEn: [
       'Message verified safe from official "bKash" mask.',
       'No action needed; keep following the 16247-only rule.',
@@ -438,7 +440,7 @@ export const SCAM_SCENARIOS = [
     category: 'Bangla Remittance Impersonation',
     categoryBn: 'বাংলায় প্রবাসী/ছেলের টাকার ফাঁদ',
     provider: 'bKash',
-    sender: '+8801755-000908',
+    sender: '+88017XX-XXX908',
     senderVerified: false,
     senderLabel: 'UNMASKED PERSONAL SIM',
     senderLabelBn: 'ব্যক্তিগত সিম (অফিসিয়াল নয়)',
@@ -447,7 +449,7 @@ export const SCAM_SCENARIOS = [
     riskLevel: 'CRITICAL',
     smsLang: 'bn',
     smsText:
-      'আসসালামু আলাইকুম আঙ্কেল, আপনার ছেলের পাঠানো ১২,০০০ টাকা বিকাশে আটকে আছে। টাকা তুলতে এখনই *২৪৭# ডায়াল করে আপনার গোপন পিন দিন।',
+      'আসসালামু আলাইকুম আন্টি, আপনার ছেলের পাঠানো ১২,০০০ টাকা বিকাশে আটকে আছে। টাকা তুলতে এখনই *২৪৭# ডায়াল করে আপনার গোপন পিন দিন।',
     highlights: [
       {
         phrase: 'ছেলের পাঠানো ১২,০০০ টাকা বিকাশে আটকে আছে',
@@ -478,6 +480,8 @@ export const SCAM_SCENARIOS = [
     ],
     voiceScriptBn:
       'মা বা বাবা, সাবধান! এটি একটি প্রতারক মেসেজ। আপনার ছেলের কোনো টাকা বিকাশে আটকে নেই। *২৪৭# ডায়াল করবেন না এবং কাউকে পিন বলবেন না। আপনার সন্তানের ফোনে ইতিমধ্যে সতর্কবার্তা পাঠানো হয়েছে।',
+    voiceReassuranceBn:
+      'মা, চিন্তার কোনো কারণ নেই। এই বিকাশ মেসেজটি ভুয়া। কোনো পিন বা *২৪৭# ডায়াল করবেন না। ঢাকায় আপনার ছেলের ফোনে ইতিমধ্যে সতর্কবার্তা পাঠানো হয়েছে।',
     triggersGuardian: true,
     pipelineStages: [
       {
@@ -661,8 +665,8 @@ export const FAMILY_GUARDIAN_STEPS = [
     stepNum: 1,
     labelEn: '1. Scam Hits Parent',
     labelBn: '১. মায়ের ফোনে ভুয়া মেসেজ',
-    parentStatusEn: 'Incoming SMS from +8801755-000908',
-    parentStatusBn: '+8801755-000908 থেকে অজানা এসএমএস এসেছে',
+    parentStatusEn: 'Incoming SMS from +88017XX-XXX908',
+    parentStatusBn: '+88017XX-XXX908 থেকে অজানা এসএমএস এসেছে',
     guardianStatusEn: 'Monitoring quietly (0 false alarms today)',
     guardianStatusBn: 'সুরক্ষা পর্যবেক্ষণ চালু আছে (আজ কোনো ভুল এলার্ট নেই)',
     relayStatusEn: 'Standby',
@@ -781,7 +785,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'ai',
     title: 'FastAPI Core + Docker DB + Synthetic Corpus',
     detail: 'Initialize backend/ FastAPI skeleton, /health, PostgreSQL + Redis containers, and Bangla/Banglish MFS dataset schema.',
-    owners: 'Abrar, Anindya, Sayed',
+    lead: 'All 3',
+    commits: {
+      Abrar: 'Dataset schema + 50 seed labelled SMS',
+      Anindya: 'FastAPI skeleton, /health, Docker Compose',
+      Sayed: 'Frontend API client stub + env config',
+    },
   },
   {
     day: 'Day 2',
@@ -789,7 +798,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'ai',
     title: 'Stage 1 Bangla/Banglish Normalizer & Allowlist',
     detail: 'Build Unicode zero-width stripper, phonetic Banglish normalizer, official shortcode registry, and phishing URL parser.',
-    owners: 'Abrar, Anindya',
+    lead: 'Abrar',
+    commits: {
+      Abrar: 'Stage 1 normalizer + shortcode allowlist',
+      Anindya: 'Normalizer unit tests',
+      Sayed: 'Label 100 Banglish SMS for the corpus',
+    },
   },
   {
     day: 'Day 3',
@@ -797,7 +811,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'ai',
     title: 'Stage 2 TF-IDF Baseline & FP Gate (<2%)',
     detail: 'Train calibrated char/word n-gram linear baseline with confusion matrix & strict zero-false-alarm test on official notices.',
-    owners: 'Abrar',
+    lead: 'Abrar',
+    commits: {
+      Abrar: 'TF-IDF baseline + <2% FP gate',
+      Anindya: 'Pydantic contracts for /v1/analyze-sms',
+      Sayed: 'Simulator renders API-shaped verdicts from fixtures',
+    },
   },
   {
     day: 'Day 4',
@@ -805,7 +824,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'ai',
     title: 'BanglaBERT INT8 ONNX + Token Attribution',
     detail: 'Fine-tune compact BanglaBERT/Distil-mBERT, export quantized INT8 ONNX (<25ms CPU), and emit phrase-level highlight spans.',
-    owners: 'Abrar, Anindya',
+    lead: 'Abrar',
+    commits: {
+      Abrar: 'BanglaBERT fine-tune + INT8 ONNX export',
+      Anindya: 'ONNX inference wrapper + latency test',
+      Sayed: '50-case adversarial Banglish test set',
+    },
   },
   {
     day: 'Day 5',
@@ -813,7 +837,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'api',
     title: 'Stage 3 Velocity Policy & Pre-Tx Risk API',
     detail: 'Implement Redis sliding-window mule velocity counters and live /v1/analyze-sms & /v1/risk/pre-transaction endpoints.',
-    owners: 'Anindya, Sayed',
+    lead: 'Anindya',
+    commits: {
+      Abrar: 'Model card + evaluation report',
+      Anindya: 'Stage 3 policy, Redis velocity, both endpoints',
+      Sayed: 'Typed fetch client + loading/error states',
+    },
   },
   {
     day: 'Day 6',
@@ -821,7 +850,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'api',
     title: 'Family Guardian Pairing & Escalation Relay',
     detail: 'Build parent-guardian pairing tokens, <=15s critical escalation notifications, and safe-callback audit logs.',
-    owners: 'Anindya, Sayed',
+    lead: 'Anindya',
+    commits: {
+      Abrar: 'Pre-transaction reason codes',
+      Anindya: 'Family Guardian API + migrations',
+      Sayed: 'Guardian view wired to the API',
+    },
   },
   {
     day: 'Day 7',
@@ -829,7 +863,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'api',
     title: 'Full-Stack React UI <-> FastAPI Wiring',
     detail: 'Connect all 4 Round 1 Dhaka Guard views to live endpoints with graceful offline heuristic fallback.',
-    owners: 'Sayed, Anindya',
+    lead: 'Sayed',
+    commits: {
+      Abrar: 'HMAC-SHA-256 identifier module + key-rotation test',
+      Anindya: 'Integration tests',
+      Sayed: 'All 4 views on the live API with offline fallback',
+    },
   },
   {
     day: 'Day 8',
@@ -837,7 +876,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'polish',
     title: '64-District Telemetry & Ablation Proof Toggle',
     detail: 'Add anonymized district aggregation and Rules-Only vs. Hybrid AI ablation switch for Demo Day judges.',
-    owners: 'Sayed, Abrar',
+    lead: 'Sayed',
+    commits: {
+      Abrar: 'Rules-vs-hybrid ablation endpoint',
+      Anindya: 'District aggregation endpoint',
+      Sayed: 'Live map data + Bangla audio fallback polish',
+    },
   },
   {
     day: 'Day 9',
@@ -845,7 +889,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'polish',
     title: 'Adversarial Typo Stress & <50ms Load Test',
     detail: 'Run Banglish obfuscation fuzzing, 200-RPS p95 latency verification, GitHub Actions CI, and bug bash.',
-    owners: 'Abrar, Anindya, Sayed',
+    lead: 'All 3',
+    commits: {
+      Abrar: 'Load test (<50 ms p95)',
+      Anindya: 'Backend CI jobs + bug bash',
+      Sayed: 'Adversarial UI QA + accessibility pass',
+    },
   },
   {
     day: 'Day 10',
@@ -853,7 +902,12 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'polish',
     title: 'Core Freeze & 20-Min Panel Rehearsal',
     detail: 'Lock core features, drill 8m demo + 5m business + 5m Q&A slot, and verify backup 1080p demo.',
-    owners: 'Abrar, Anindya, Sayed',
+    lead: 'All 3',
+    commits: {
+      Abrar: 'Demo ML segment + freeze checks',
+      Anindya: 'Backup demo recording',
+      Sayed: 'Panel rehearsal + final UI polish',
+    },
   },
   {
     day: 'Demo Day',
@@ -861,6 +915,7 @@ export const ROUND3_SPRINT_DAYS = [
     phase: 'polish',
     title: 'BRACU Onsite Setup & Final Code Freeze',
     detail: '10:00 AM - 12:30 PM workstation polish at BRAC University Multipurpose Hall; strict Code Freeze at 2:00 PM sharp.',
-    owners: 'Team Bhon-Doe (All 3)',
+    lead: 'All 3',
+    commits: {},
   },
 ]

@@ -404,7 +404,7 @@ export default function ScamSimulatorView({ lang, onJumpToGuardian }) {
               <p className="text-xs text-emerald-100/70">
                 {isBn
                   ? 'যেকোনো কার্ডে ক্লিক করে সাথে সাথে ফোনের স্ক্রিন ও ঝুঁকি বিশ্লেষণ দেখুন'
-                  : 'Click any preset to test Bangla/Banglish detection, phrase highlighting & zero-false-alarm proof'}
+                  : 'Click any preset to preview the planned Bangla/Banglish detection flow, phrase highlighting and false-alarm handling (pre-scripted)'}
               </p>
             </div>
             <span className="rounded-md bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-mono text-emerald-300">
