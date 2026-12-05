@@ -14,6 +14,11 @@ import HotspotMapView from './components/HotspotMapView'
 import FamilyGuardianView from './components/FamilyGuardianView'
 import B2BConsoleRoadmapView from './components/B2BConsoleRoadmapView'
 
+const NON_AFFILIATION_EN =
+  'Illustrative mock data; no affiliation with or endorsement by the named institutions.'
+const NON_AFFILIATION_BN =
+  'উদাহরণমূলক মক ডেটা; উল্লিখিত প্রতিষ্ঠানগুলোর সাথে কোনো সম্পৃক্ততা বা অনুমোদন নেই।'
+
 const TABS = [
   {
     id: 'simulator',
@@ -23,8 +28,8 @@ const TABS = [
   },
   {
     id: 'map',
-    labelEn: '64-District Map',
-    labelBn: '৬৪-জেলা হটস্পট ম্যাপ',
+    labelEn: 'District Hotspot Map',
+    labelBn: 'জেলা হটস্পট ম্যাপ',
     icon: MapIcon,
   },
   {
@@ -93,10 +98,10 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-signal-amber/45 bg-signal-amber/10 px-3 py-1 text-[11px] font-mono text-amber-200 max-w-full">
-                <ShieldAlert className="w-3.5 h-3.5 text-signal-amber shrink-0" aria-hidden="true" />
-                <span className="truncate">{ROUND_1_BADGE}</span>
+            <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+              <div className="inline-flex items-start gap-1.5 rounded-2xl border border-signal-amber/45 bg-signal-amber/10 px-3 py-1 text-[11px] font-mono text-amber-200 max-w-full">
+                <ShieldAlert className="w-3.5 h-3.5 text-signal-amber shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="whitespace-normal break-words">{ROUND_1_BADGE}</span>
               </div>
 
               <button
@@ -179,8 +184,8 @@ export default function App() {
             </h1>
             <p className="text-xs sm:text-sm text-emerald-100/80 mt-1 max-w-3xl font-bangla">
               {isBn
-                ? 'বাংলাদেশ ব্যাংকের তথ্যমতে এমএফএস প্রতারণায় মাত্র ৮.৭% টাকা উদ্ধার হয়। সাবধান এআই তাৎক্ষণিক অডিও সতর্কতা ও ফ্যামিলি গার্ডিয়ানের মাধ্যমে প্রতারণা রোধ করে।'
-                : 'When MFS fraud hits, only 8.7% of stolen funds are recovered (Bangladesh Bank). Sabdhan AI intercepts social engineering in real time with Bangla voice alerts and Family Guardian protection.'}
+                ? 'বাংলাদেশ ব্যাংকের তথ্যমতে এমএফএস প্রতারণায় মাত্র ৮.৭% টাকা উদ্ধার হয়। সাবধান এআই তাৎক্ষণিক অডিও সতর্কতা ও ফ্যামিলি গার্ডিয়ানের মাধ্যমে প্রতারণা রোধ করার জন্য তৈরি হচ্ছে।'
+                : 'When MFS fraud hits, only 8.7% of stolen funds are recovered (Bangladesh Bank). Sabdhan AI is designed to intercept social engineering in real time with Bangla voice alerts and Family Guardian protection.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-2 text-[11px] font-mono shrink-0">
@@ -219,6 +224,9 @@ export default function App() {
           </p>
           <p className="font-mono text-emerald-300/80">
             MIT License · Static Round 1 UI Mockup Only (Section 5.3 Compliant)
+          </p>
+          <p className="font-mono text-emerald-200/70">
+            {isBn ? NON_AFFILIATION_BN : NON_AFFILIATION_EN}
           </p>
         </div>
       </footer>
