@@ -222,7 +222,7 @@ export default function FamilyGuardianView({ lang }) {
               }`}
             >
               <p className="text-xs font-mono font-bold text-amber-200">
-                {isBn ? 'তাৎক্ষণিক ফ্যামিলি এলার্ট' : 'LIVE GUARDIAN TELEMETRY'}
+                {isBn ? 'ফ্যামিলি এলার্ট প্রিভিউ (মক)' : 'GUARDIAN ALERT PREVIEW (MOCK)'}
               </p>
               <p className="text-sm font-semibold text-white mt-1.5 font-bangla">
                 {isBn ? activeStep.guardianStatusBn : activeStep.guardianStatusEn}

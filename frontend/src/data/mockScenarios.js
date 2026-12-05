@@ -392,9 +392,9 @@ export const SCAM_SCENARIOS = [
       },
     ],
     explanationEn:
-      'Verified Safe Message (Risk Score 4/100). Proves Sabdhan AI does NOT false-alarm just because keywords like "PIN", "OTP", or "bKash" appear: Stage 1 confirms the official sender mask and Stage 2 distinguishes protective advice from coercion.',
+      'Verified Safe Message (Risk Score 4/100). Illustrates how Sabdhan AI is designed not to false-alarm just because keywords like "PIN", "OTP", or "bKash" appear: Stage 1 will confirm the official sender mask and Stage 2 will separate protective advice from coercion.',
     explanationBn:
-      'সম্পূর্ণ নিরাপদ অফিসিয়াল বার্তা (ঝুঁকি স্কোর ৪/১০০)। শুধু "PIN" বা "OTP" শব্দ থাকলেই সাবধান এআই ভুল সতর্কতা দেয় না: এটি যাচাইকৃত প্রেরক ও সচেতনতামূলক অর্থ আলাদাভাবে বুঝতে পারে।',
+      'সম্পূর্ণ নিরাপদ অফিসিয়াল বার্তা (ঝুঁকি স্কোর ৪/১০০)। শুধু "PIN" বা "OTP" শব্দ থাকলেই যেন ভুল সতর্কতা না আসে, সাবধান এআই সেভাবেই তৈরি হচ্ছে: যাচাইকৃত প্রেরক ও সচেতনতামূলক অর্থ আলাদাভাবে বিবেচনা করা হবে।',
     actionsEn: [
       'Message verified safe from official "bKash" mask.',
       'No action needed; keep following the 16247-only rule.',
