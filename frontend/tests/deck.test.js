@@ -10,7 +10,7 @@ test('deck makes no unverified live claims and carries the new labels', () => {
     'proving zero false alarm', 'shows the block live', 'in &lt;= 15 seconds', 'notified in &lt;= 15s'])
     assert.ok(!deck.includes(s), s)
   assert.ok(deck.includes(NON_AFFILIATION_EN) && deck.includes('HMAC-SHA-256'))
-  assert.match(deck, /Prototype: https:\/\/[\w-]+\.vercel\.app|Static Round 1 Prototype \(link in README\)/)
+  assert.match(deck, /Prototype: https:\/\/sabdhan-ai\.vercel\.app/)
 })
 
 test('deck stays within the 7-slide limit', () => {
