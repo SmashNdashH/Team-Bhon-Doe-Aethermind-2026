@@ -1,6 +1,26 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readRepoFile } from './helpers.js'
+import { readRepoFile, listSourceFiles, NON_AFFILIATION_EN, NON_AFFILIATION_BN } from './helpers.js'
+
+const BANNED = ['Proves Sabdhan', 'to test Bangla/Banglish detection', 'BFIU Ready', '64-District Map',
+  '৬৪-জেলা হটস্পট ম্যাপ', "'All (11)'", 'Sabdhan AI intercepts social engineering', 'রিয়েল-টাইম মক',
+  'LIVE GUARDIAN TELEMETRY', 'Active Sabdhan Shield']
+
+test('no overclaiming copy in frontend/src', () => {
+  const src = listSourceFiles('frontend/src', ['.js', '.jsx']).map(readRepoFile).join('\n')
+  for (const s of BANNED) assert.ok(!src.includes(s), s)
+})
+
+test('footer shows the non-affiliation line in both languages', () => {
+  const app = readRepoFile('frontend/src/App.jsx')
+  assert.ok(app.includes(NON_AFFILIATION_EN) && app.includes(NON_AFFILIATION_BN))
+})
+
+test('map tab label and derived sprint count', () => {
+  assert.match(readRepoFile('frontend/src/App.jsx'), /labelEn: 'District Hotspot Map',\s*labelBn: 'জেলা হটস্পট ম্যাপ'/)
+  const b2b = readRepoFile('frontend/src/components/B2BConsoleRoadmapView.jsx')
+  assert.ok(b2b.includes('`All (${ROUND3_SPRINT_DAYS.length})`') && b2b.includes('HMAC-SHA-256'))
+})
 
 test('Round 1 badge wraps instead of truncating', () => {
   const src = readRepoFile('frontend/src/App.jsx')

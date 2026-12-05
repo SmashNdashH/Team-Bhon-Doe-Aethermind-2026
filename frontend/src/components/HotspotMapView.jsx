@@ -126,8 +126,8 @@ export default function HotspotMapView({ lang }) {
             <Radio className="w-5 h-5 text-mfs-magenta shrink-0" aria-hidden="true" />
             <span className="font-bangla">
               {isBn
-                ? 'বাংলাদেশ ৬৪-জেলা এমএফএস প্রতারণা হটস্পট ম্যাপ (রিয়েল-টাইম মক)'
-                : 'Bangladesh 64-District MFS Scam Hotspot Map'}
+                ? 'বাংলাদেশ জেলাভিত্তিক এমএফএস প্রতারণা হটস্পট ম্যাপ (৮টি মক ক্লাস্টার; ৬৪ জেলা পরিকল্পিত)'
+                : 'Bangladesh District MFS Scam Hotspot Map (8 mocked clusters; 64-district coverage planned)'}
             </span>
           </h2>
           <p className="text-xs text-emerald-100/75 mt-0.5 font-bangla">
@@ -257,7 +257,7 @@ export default function HotspotMapView({ lang }) {
               <ShieldCheck className="w-4 h-4 text-shield-emerald shrink-0 mt-0.5" aria-hidden="true" />
               <p className="text-xs text-emerald-100 font-bangla">
                 <strong className="text-shield-emerald">
-                  {isBn ? 'সাবধান প্রতিরক্ষা:' : 'Active Sabdhan Shield:'}
+                  {isBn ? 'পরিকল্পিত সাবধান প্রতিরক্ষা:' : 'Planned Sabdhan Shield:'}
                 </strong>{' '}
                 {isBn ? activeDistrict.shieldActionBn : activeDistrict.shieldActionEn}
               </p>

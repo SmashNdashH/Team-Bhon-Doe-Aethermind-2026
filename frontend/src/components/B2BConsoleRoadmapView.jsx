@@ -160,8 +160,8 @@ export default function B2BConsoleRoadmapView({ lang }) {
               <Lock className="w-4 h-4 text-shield-emerald shrink-0 mt-0.5" aria-hidden="true" />
               <p className="font-bangla">
                 {isBn
-                  ? 'গোপনীয়তা সুরক্ষা: কোনো ফোন নম্বর বা কন্টাক্ট বুক আপলোড নয়; শুধুমাত্র SHA-256 হ্যাশড ওয়ালেট ও পিন-মুক্ত টেলিমেট্রি ব্যবহৃত হয়।'
-                  : 'Privacy & BFIU Ready: SHA-256 hashed wallet IDs, automatic PIN/OTP redaction, and zero phonebook harvesting.'}
+                  ? 'গোপনীয়তা সুরক্ষা (পরিকল্পিত): কোনো ফোন নম্বর বা কন্টাক্ট বুক আপলোড নয়; সার্ভারে রাখা গোপন কী দিয়ে HMAC-SHA-256 হ্যাশড ওয়ালেট আইডি ও পিন-মুক্ত টেলিমেট্রি।'
+                  : 'Privacy by design (planned): keyed HMAC-SHA-256 wallet IDs, automatic PIN/OTP redaction and zero phonebook harvesting, designed for BFIU reporting workflows.'}
               </p>
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function B2BConsoleRoadmapView({ lang }) {
 
           <div className="flex flex-wrap gap-1.5 shrink-0">
             {[
-              { id: 'all', label: 'All (11)' },
+              { id: 'all', label: `All (${ROUND3_SPRINT_DAYS.length})` },
               { id: 'ai', label: 'Days 1-4: AI & Rules' },
               { id: 'api', label: 'Days 5-7: API & UI' },
               { id: 'polish', label: 'Days 8-10 & Demo Day' },
