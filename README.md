@@ -31,6 +31,7 @@ Full cited evidence is documented in [docs/MARKET_RESEARCH.md](docs/MARKET_RESEA
 
 Sabdhan AI shifts defense from **post-theft reporting (8.7% recovery)** to **pre-transaction Bangla/Banglish prevention**:
 
+0. **Live Shield Hero (landing view):** An animated isometric MFS network behind the headline. Emerald packets (safe bKash/Nagad payments) flow along circuit traces into the Sabdhan core, while red packets (scams) are stopped at the shield ring. A "Simulate scam wave" button shows the block on demand; the pointer energizes nearby district towers. Labeled in the UI as an illustrative animation on mock data. Two variants are included for team review: a lightweight Canvas 2D scene (default) and a Three.js "Silicon City" 3D scene (open the prototype with `?hero=3d`, code-split so three.js only loads then).
 1. **Live Phone Scam-Shield Simulator:** Interactive Bangladeshi Android handset mockup featuring 6 curated Bangla/Banglish scenarios (Fake bKash Cash-In Trick, Nagad PIN/OTP Social Engineering, Fake 5-Lakh Lottery, Parcel Phishing Link, Legitimate bKash Security Notice demonstrating zero false alarm, and Elderly Parent SMS) with animated red-flag phrase highlighting, 0-100 risk gauge, bilingual EN/BN breakdown, and playable Bangla audio warning via browser Web Speech API.
 2. **Interactive Bangladesh 64-District MFS Scam Hotspot Map:** Dark-tile zoomable Leaflet map of Bangladesh showing mocked regional fraud cluster telemetry (Dhaka, Faridpur, Bogura, Chattogram, Sylhet, Khulna, Rajshahi, Cumilla) and click-to-inspect scam tactic cards.
 3. **Family Guardian Mode:** Split parent-and-guardian view showing an elderly or rural parent's phone blocking a high-risk scam SMS while escalating a 1-tap safe-callback alert to their family guardian.
@@ -76,7 +77,7 @@ Per **Section 7.2** of the Aethermind 2026 Official Rulebook, Team Bhon-Doe expl
 
 ### 6.1 AI Assistance Tools Used (Round 1 UI Mockup & Documentation)
 - **Google Antigravity (Gemini):** Assisted with verified web research synthesis, `docs/MARKET_RESEARCH.md`, `docs/ARCHITECTURE_PLAN.md`, Vite/React/Tailwind repository scaffolding, compliance verification, and Vercel deployment checks.
-- **Anthropic Claude Code:** Assisted with static React frontend UI craftsmanship (`frontend/src/App.jsx`, `frontend/src/index.css`, `frontend/src/data/mockScenarios.js`, `frontend/src/components/**`).
+- **Anthropic Claude Code:** Assisted with static React frontend UI craftsmanship (`frontend/src/App.jsx`, `frontend/src/index.css`, `frontend/src/data/mockScenarios.js`, `frontend/src/components/**`), including the Live Shield Hero scenes (`ShieldGridScene.jsx`, `SiliconShieldScene.jsx`) and their updates to this README, `docs/pitch_deck.html` and `docs/VIDEO_PITCH_SCRIPT.md`.
 - **OpenAI Codex:** Assisted with Lean Canvas pitch deck layout (`docs/pitch_deck.html`) and timed 3-minute pitch script drafting (`docs/VIDEO_PITCH_SCRIPT.md`).
 - *Note:* Zero generative AI APIs or trained ML models are executed inside the Round 1 web application. Any AI-assisted visual or video assets used in the pitch are clearly labeled per Section 7.2.
 
@@ -84,9 +85,10 @@ Per **Section 7.2** of the Aethermind 2026 Official Rulebook, Team Bhon-Doe expl
 - **Web Speech API (`window.speechSynthesis`):** Native browser client-side text-to-speech used exclusively to voice pre-scripted Bangla (`bn-BD`) scam warnings in the static UI prototype.
 - **Esri ArcGIS Dark Gray Canvas Public Map Tiles:** Free public dark basemap and label tiles (zero API keys) rendered inside Leaflet for the interactive Bangladesh district hotspot mockup.
 - **Google Fonts:** Webfont loading for `Anek Bangla`, `Space Grotesk`, and `JetBrains Mono`.
+- **Canvas 2D API & WebGL:** Native browser rendering for the Live Shield Hero animation (Canvas 2D by default; WebGL through three.js for the optional `?hero=3d` variant). Purely decorative, client-side, and driven by mock data.
 
 ### 6.3 Open-Source Libraries & Planned Round 3 Stack
-- **Round 1 Frontend Dependencies (MIT / BSD-2-Clause):** `react` (`^18.3.1`), `react-dom` (`^18.3.1`), `vite` (`^6.0.7`), `@vitejs/plugin-react` (`^4.3.4`), `tailwindcss` (`^3.4.17`), `postcss` (`^8.4.49`), `autoprefixer` (`^10.4.20`), `leaflet` (`^1.9.4`), `lucide-react` (`^0.468.0`).
+- **Round 1 Frontend Dependencies (MIT / BSD-2-Clause):** `react` (`^18.3.1`), `react-dom` (`^18.3.1`), `vite` (`^6.0.7`), `@vitejs/plugin-react` (`^4.3.4`), `tailwindcss` (`^3.4.17`), `postcss` (`^8.4.49`), `autoprefixer` (`^10.4.20`), `leaflet` (`^1.9.4`), `lucide-react` (`^0.468.0`), `three` (`^0.170.0`, MIT, used only by the optional 3D hero variant).
 - **Planned Round 3 Open-Source Stack (To Be Built Dec 11 - 20):** Python, FastAPI, Pydantic, `scikit-learn`, Hugging Face Transformers (`csebuetnlp/banglabert` / Distil-mBERT), ONNX Runtime, PostgreSQL, Redis, Docker Compose.
 
 ---
@@ -110,7 +112,7 @@ Team-Bhon-Doe-Aethermind-2026/
 |   `-- sabdhan_live_broll.mp4                # 1080p 30fps live walkthrough B-roll for the pitch video
 `-- frontend/                                 # Static Round 1 UI prototype ONLY (zero backend/AI calls)
     |-- index.html                            # Dark color-scheme metadata, Google Fonts, SVG shield favicon
-    |-- package.json                          # React 18, Vite 6, Tailwind CSS 3, Leaflet 1.9, lucide-react
+    |-- package.json                          # React 18, Vite 6, Tailwind CSS 3, Leaflet 1.9, lucide-react, three.js
     |-- package-lock.json                     # Deterministic frontend dependency lockfile
     |-- postcss.config.js                     # PostCSS + Tailwind pipeline config
     |-- tailwind.config.js                    # Dhaka Guard obsidian-emerald, MFS magenta & Bangla font tokens
@@ -118,10 +120,12 @@ Team-Bhon-Doe-Aethermind-2026/
     `-- src/
         |-- main.jsx                          # React entry point + Leaflet stylesheet import
         |-- index.css                         # Dhaka Guard theme, accessible focus/scrollbars, radar animations
-        |-- App.jsx                           # Accessible 4-view shell, Round 1 badge, EN/Bangla language toggle
+        |-- App.jsx                           # Accessible 4-view shell, Live Shield Hero, Round 1 badge, EN/Bangla toggle
         |-- data/
         |   `-- mockScenarios.js              # Curated static Bangla/Banglish presets, districts, B2B & sprint mocks
         `-- components/
+            |-- ShieldGridScene.jsx           # Default hero: Canvas 2D isometric MFS network, scams stopped at shield
+            |-- SiliconShieldScene.jsx        # Optional 3D hero (?hero=3d): Three.js Silicon City port, code-split
             |-- ScamSimulatorView.jsx         # Hero Android phone shield, token highlights, 0-100 gauge, Bangla TTS
             |-- HotspotMapView.jsx            # Interactive Leaflet dark Bangladesh map with 8 pulsing clusters
             |-- FamilyGuardianView.jsx        # 4-step dual-phone rural parent to urban guardian escalation flow
@@ -134,6 +138,8 @@ Team-Bhon-Doe-Aethermind-2026/
 npm --prefix frontend install
 npm --prefix frontend run dev
 ```
+
+Open `http://localhost:5173/` for the default Canvas 2D hero, or `http://localhost:5173/?hero=3d` for the Three.js variant.
 
 Production static bundle check (also used by root `vercel.json`):
 
