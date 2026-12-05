@@ -160,7 +160,7 @@ npm --prefix frontend run preview
 | **01 Lean Canvas / Pitch Deck (Max 7 Slides, Google Drive PDF)** | *Pending Google Drive "Anyone with the link" URL* (Repo PDF: [docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf)) |
 | **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | *Pending YouTube Public/Unlisted URL* (Script: [docs/VIDEO_PITCH_SCRIPT.md](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/VIDEO_PITCH_SCRIPT.md) · B-Roll: [docs/sabdhan_live_broll.mp4](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/sabdhan_live_broll.mp4)) |
 | **03 Public GitHub Repository (Created >= Nov 25, 2026)** | https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026 *(Public MIT · Created Dec 5, 2026 · Static Round 1 UI + Docs Only)* |
-| **04 Deployed Frontend Prototype (Vercel)** | *Pending live Vercel URL (auto-builds `frontend/` via `vercel.json`)* |
+| **04 Deployed Frontend Prototype (Vercel)** | https://sabdhan-ai.vercel.app *(Live Vercel Deployment · Auto-builds `frontend/` via `vercel.json`)* |
 
 ---
 
