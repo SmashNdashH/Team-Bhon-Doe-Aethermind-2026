@@ -110,8 +110,7 @@ Team-Bhon-Doe-Aethermind-2026/
 |   |-- ARCHITECTURE_PLAN.md                  # 3-Stage Hybrid Blueprint & Day 1-10 Round 3 Sprint (Dec 11-20)
 |   |-- MARKET_RESEARCH.md                    # Cited Bangladesh Bank, BFIU, CID, BBS, GSMA & BDT Unit Economics
 |   |-- Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf # Exact 7-slide 16:9 Lean Canvas & Pitch Deck (0 overflow)
-|   |-- pitch_deck.html                       # Reproducible HTML/SVG source for the 7-slide PDF deck
-|   `-- sabdhan_live_broll.mp4                # 1080p 30fps prototype walkthrough B-roll for the pitch video
+|   `-- pitch_deck.html                       # Reproducible HTML/SVG source for the 7-slide PDF deck
 `-- frontend/                                 # Static Round 1 UI prototype ONLY (zero backend/AI calls)
     |-- index.html                            # Dark color-scheme metadata, Google Fonts, SVG shield favicon
     |-- package.json                          # React 18, Vite 6, Tailwind CSS 3, Leaflet 1.9, lucide-react, three.js
@@ -157,7 +156,7 @@ npm --prefix frontend run preview
 | Deliverable | Live Public Link / Status |
 | :--- | :--- |
 | **01 Lean Canvas / Pitch Deck (Max 7 Slides, Google Drive PDF)** | *Pending Google Drive "Anyone with the link" URL* (Repo PDF: [docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf)) |
-| **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | *Pending YouTube Public/Unlisted URL* (B-Roll: [docs/sabdhan_live_broll.mp4](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/sabdhan_live_broll.mp4)) |
+| **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | *Pending YouTube Public/Unlisted URL* |
 | **03 Public GitHub Repository (Created >= Nov 25, 2026)** | https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026 *(Public MIT · Created Dec 5, 2026 · Static Round 1 UI + Docs Only)* |
 | **04 Deployed Frontend Prototype (Vercel)** | https://sabdhan-ai.vercel.app *(Live Vercel Deployment · Auto-builds `frontend/` via `vercel.json`)* |
 
