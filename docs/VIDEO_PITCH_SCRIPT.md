@@ -31,13 +31,16 @@
 
 ## Segment 2: How It Works & Tech (`0:30 - 2:25` | 1 Minute 55 Seconds | 264 Words)
 
-### Beat 2A: Phone Scam-Shield Simulator (`0:30 - 1:15` | 45s | Abrar)
+### Beat 2A: Live Shield Hero & Phone Scam-Shield Simulator (`0:30 - 1:15` | 45s | Abrar)
 
-- **`[0:30 - 0:50 | SCREEN CUE: Vercel App - Tab 1 "Scam Simulator" -> Click "Fake bKash Cash-In" & "Nagad PIN/OTP Trap"]`**
-  "Sabdhan AI aims to stop theft *before* a user enters their PIN. In our Round 1 static prototype, when a fake Cash-In or Nagad KYC threat arrives, the screen illustrates how Sabdhan will check the sender mask against official shortcodes, highlight suspicious Banglish phrases and score risk from 0 to 100."
+- **`[0:30 - 0:43 | SCREEN CUE: Vercel App hero -> Live Shield Hero animation -> Click "Simulate scam wave"]`**
+  "Sabdhan AI aims to stop theft *before* the PIN is entered. Our prototype opens on an illustrative animation where a simulated scam wave stops at the shield."
 
-- **`[0:50 - 1:15 | SCREEN CUE: Click "Play Bangla Audio Warning" button -> Toggle EN/বাংলা -> Click "Official bKash Notice" (Score 4/100)]`**
-  "For low-literacy and elderly users, one tap plays a **Bangla voice warning**, so nobody has to decipher tiny English text. And when we open an **official-style bKash security notice**, the pre-scripted score stays at **4 out of 100** - the engine is designed to tell protective advice from coercion, so it raises no false alarm."
+- **`[0:43 - 0:58 | SCREEN CUE: Tab 1 "Scam Simulator" -> Click "Fake bKash Cash-In" & "Nagad PIN/OTP Trap"]`**
+  "In our static Round 1 screens, a fake Cash-In or Nagad KYC threat shows how Sabdhan will check the sender mask against official shortcodes, highlight suspicious Banglish phrases and score risk from 0 to 100."
+
+- **`[0:58 - 1:15 | SCREEN CUE: Click "Play Bangla Audio Warning" button -> Toggle EN/বাংলা -> Click "Official bKash Notice" (Score 4/100)]`**
+  "For low-literacy and elderly users, one tap plays a **Bangla voice warning** instead of tiny English text. And an **official-style bKash security notice** scores a pre-scripted **4 out of 100**: no false alarm, because the engine is designed to tell advice from coercion."
 
 ### Beat 2B: District Hotspot Map & Family Guardian (`1:15 - 1:50` | 35s | Anindya)
 
@@ -77,6 +80,7 @@
 - [ ] Total runtime verified strictly `<= 3:00` (`2:50 - 2:55` target).
 - [ ] Visibility set to **Public** or **Unlisted** (NOT Private).
 - [ ] All 4 prototype tabs + Pitch Deck Slides 1, 2, 5, 7 shown clearly in 1080p.
+- [ ] Live Shield Hero shown at `0:30` with one "Simulate scam wave" click (re-record this shot: `docs/sabdhan_live_broll.mp4` predates the hero).
 - [ ] Zero phone numbers, student IDs, or personal emails visible anywhere on screen.
 - [ ] B-roll re-recorded after phone-number masking; no unmasked number in any frame.
 - [ ] Bangla voice audible in the recording (recorded on a device with a bn-BD voice).
