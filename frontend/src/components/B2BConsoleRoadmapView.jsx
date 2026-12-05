@@ -227,12 +227,19 @@ export default function B2BConsoleRoadmapView({ lang }) {
                   {item.detail}
                 </p>
               </div>
-              <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-emerald-200/80">
-                <span className="inline-flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-shield-emerald" aria-hidden="true" />
-                  {item.owners}
-                </span>
-                <TrendingUp className="w-3 h-3 text-signal-amber" aria-hidden="true" />
+              <div className="mt-3 pt-2 border-t border-white/10 text-[11px] font-mono text-emerald-200/80">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-shield-emerald" aria-hidden="true" />
+                    Lead: {item.lead}
+                  </span>
+                  <TrendingUp className="w-3 h-3 text-signal-amber" aria-hidden="true" />
+                </div>
+                <ul className="mt-1 space-y-0.5">
+                  {Object.entries(item.commits).map(([name, task]) => (
+                    <li key={name}>{`${name}: ${task}`}</li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
