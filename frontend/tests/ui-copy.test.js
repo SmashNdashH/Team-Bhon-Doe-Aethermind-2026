@@ -32,3 +32,15 @@ test('Round 1 badge wraps instead of truncating', () => {
   assert.match(block, /min-w-0/)
   assert.match(block, /whitespace-normal/)
 })
+
+test('sprint header stacks until xl and its filter row can wrap', () => {
+  const src = readRepoFile('frontend/src/components/B2BConsoleRoadmapView.jsx')
+  assert.ok(!src.includes('flex flex-col sm:flex-row sm:items-center justify-between gap-3'), 'header goes side by side too early')
+  assert.ok(src.includes('flex flex-col xl:flex-row xl:items-center justify-between gap-3'))
+  assert.ok(src.includes('flex flex-wrap gap-1.5 xl:shrink-0'), 'filter row must be able to wrap below xl')
+})
+
+test('map container isolates Leaflet layers under the sticky header', () => {
+  const src = readRepoFile('frontend/src/components/HotspotMapView.jsx')
+  assert.match(src, /ref=\{mapContainerRef\}\s*className="[^"]*\bisolate\b/)
+})

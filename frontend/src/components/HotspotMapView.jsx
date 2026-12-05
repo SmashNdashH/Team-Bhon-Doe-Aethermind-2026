@@ -158,7 +158,7 @@ export default function HotspotMapView({ lang }) {
         <div className="lg:col-span-7 guard-panel rounded-2xl p-2.5 min-w-0">
           <div
             ref={mapContainerRef}
-            className="w-full h-[380px] sm:h-[440px] rounded-xl overflow-hidden border border-emerald-500/25"
+            className="isolate w-full h-[380px] sm:h-[440px] rounded-xl overflow-hidden border border-emerald-500/25"
             aria-label="Interactive Bangladesh MFS scam hotspot map"
           />
         </div>

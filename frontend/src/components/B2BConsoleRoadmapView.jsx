@@ -170,8 +170,8 @@ export default function B2BConsoleRoadmapView({ lang }) {
 
       {/* Bottom Section: 10-Day Round 3 Sprint Roadmap (Dec 11 - 20) */}
       <div className="guard-panel rounded-2xl p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div className="min-w-0">
             <h2 className="text-lg font-display font-bold text-white flex items-center gap-2">
               <CalendarClock className="w-5 h-5 text-shield-emerald shrink-0" aria-hidden="true" />
               <span className="font-bangla">
@@ -185,7 +185,7 @@ export default function B2BConsoleRoadmapView({ lang }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 shrink-0">
+          <div className="flex flex-wrap gap-1.5 xl:shrink-0">
             {[
               { id: 'all', label: `All (${ROUND3_SPRINT_DAYS.length})` },
               { id: 'ai', label: 'Days 1-4: AI & Rules' },
