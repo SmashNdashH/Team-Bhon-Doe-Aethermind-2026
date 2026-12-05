@@ -102,10 +102,11 @@ Per **Section 5.3**, no `backend/` directory, database schema, or AI/ML code exi
 
 ```text
 Team-Bhon-Doe-Aethermind-2026/
-|-- .gitignore                                # Excludes secrets, .eml, local handoff notes, node_modules, dist
+|-- .gitignore                                # Excludes secrets, .eml, local notes/audio, node_modules, dist
+|-- .nvmrc                                    # Pins Node.js 22 for local dev and Vercel builds
 |-- LICENSE                                   # MIT Open-Source License (Team Bhon-Doe 2026)
 |-- README.md                                 # Project overview, SDG impact, and Section 7.2 AI/API disclosure
-|-- vercel.json                               # Builds frontend/ and serves frontend/dist on Vercel
+|-- vercel.json                               # Runs npm --prefix frontend ci + build and serves frontend/dist
 |-- docs/
 |   |-- ARCHITECTURE_PLAN.md                  # 3-Stage Hybrid Blueprint & Day 1-10 Round 3 Sprint (Dec 11-20)
 |   |-- MARKET_RESEARCH.md                    # Cited Bangladesh Bank, BFIU, CID, BBS, GSMA & BDT Unit Economics
@@ -118,33 +119,45 @@ Team-Bhon-Doe-Aethermind-2026/
     |-- postcss.config.js                     # PostCSS + Tailwind pipeline config
     |-- tailwind.config.js                    # Dhaka Guard obsidian-emerald, MFS magenta & Bangla font tokens
     |-- vite.config.js                        # Vite React build configuration
-    `-- src/
-        |-- main.jsx                          # React entry point + Leaflet stylesheet import
-        |-- index.css                         # Dhaka Guard theme, accessible focus/scrollbars, radar animations
-        |-- App.jsx                           # Accessible 4-view shell, Live Shield Hero, Round 1 badge, EN/Bangla toggle
-        |-- data/
-        |   `-- mockScenarios.js              # Curated static Bangla/Banglish presets, districts, B2B & sprint mocks
-        `-- components/
-            |-- ShieldGridScene.jsx           # Default hero: Canvas 2D isometric MFS network, scams stopped at shield
-            |-- SiliconShieldScene.jsx        # Optional 3D hero (?hero=3d): Three.js Silicon City port, code-split
-            |-- ScamSimulatorView.jsx         # Hero Android phone shield, token highlights, 0-100 gauge, Bangla TTS
-            |-- HotspotMapView.jsx            # Interactive Leaflet dark Bangladesh map with 8 pulsing clusters
-            |-- FamilyGuardianView.jsx        # 4-step dual-phone rural parent to urban guardian escalation flow
-            `-- B2BConsoleRoadmapView.jsx     # Pre-transaction Bank/MFS Risk API console & Dec 11-20 build plan
+    |-- src/
+    |   |-- main.jsx                          # React entry point + Leaflet stylesheet import
+    |   |-- index.css                         # Dhaka Guard theme, accessible focus/scrollbars, radar animations
+    |   |-- App.jsx                           # Accessible 4-view shell, Live Shield Hero, Round 1 badge, EN/Bangla toggle
+    |   |-- lib/
+    |   |   `-- bnDigits.js                   # Bangla numeral formatting utility
+    |   |-- data/
+    |   |   `-- mockScenarios.js              # Curated static Bangla/Banglish presets, districts, B2B & sprint mocks
+    |   `-- components/
+    |       |-- ShieldGridScene.jsx           # Default hero: Canvas 2D isometric MFS network, scams stopped at shield
+    |       |-- SiliconShieldScene.jsx        # Optional 3D hero (?hero=3d): Three.js Silicon City port, code-split
+    |       |-- ScamSimulatorView.jsx         # Hero Android phone shield, token highlights, 0-100 gauge, Bangla TTS
+    |       |-- HotspotMapView.jsx            # Interactive Leaflet dark Bangladesh map with 8 pulsing clusters
+    |       |-- FamilyGuardianView.jsx        # 4-step dual-phone rural parent to urban guardian escalation flow
+    |       `-- B2BConsoleRoadmapView.jsx     # Pre-transaction Bank/MFS Risk API console & Dec 11-20 build plan
+    `-- tests/                                # Automated Node test suite (27 checks across copy, math, deck & config)
+        |-- business-numbers.test.js          # Reconciles SOM, BDT margins & ACV across docs, deck and UI
+        |-- deck.test.js                      # Verifies 7-slide limit and accurate deck claims
+        |-- helpers.js                        # Shared file-reading and word-count helpers
+        |-- mock-data.test.js                 # Verifies masked numbers, defanged URLs & highlight integrity
+        |-- pitch-script.test.js              # Validates local-only pitch script timing (skips on clean clone)
+        |-- repo-config.test.js               # Verifies Vercel npm ci, Node 22 pin & Section 7.2 disclosures
+        |-- sprint-plan.test.js               # Verifies daily commit coverage across all 3 NSU members
+        `-- ui-copy.test.js                   # Verifies non-affiliation notice, responsive wrapping & map z-index
 ```
 
 ### Run Round 1 Static Prototype Locally
 
 ```bash
-npm --prefix frontend install
+npm --prefix frontend ci
 npm --prefix frontend run dev
 ```
 
 Open `http://localhost:5173/` for the default Canvas 2D hero, or `http://localhost:5173/?hero=3d` for the Three.js variant.
 
-Production static bundle check (also used by root `vercel.json`):
+Run automated checks and production build (also used by root `vercel.json`):
 
 ```bash
+npm --prefix frontend test
 npm --prefix frontend run build
 npm --prefix frontend run preview
 ```
@@ -155,8 +168,8 @@ npm --prefix frontend run preview
 
 | Deliverable | Live Public Link / Status |
 | :--- | :--- |
-| **01 Lean Canvas / Pitch Deck (Max 7 Slides, Google Drive PDF)** | *Pending Google Drive "Anyone with the link" URL* (Repo PDF: [docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf)) |
-| **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | *Pending YouTube Public/Unlisted URL* |
+| **01 Lean Canvas / Pitch Deck (Max 7 Slides, Google Drive PDF)** | https://drive.google.com/file/d/1c99PZS31u4qzbIbDnH9wK7RACWxUERJ4/view *(Public 7-Slide PDF · Repo copy: [docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf](https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026/blob/main/docs/Sabdhan_AI_Lean_Canvas_Pitch_Deck.pdf))* |
+| **02 3-Minute YouTube Video Pitch (Section 3.3 Timestamps)** | https://youtu.be/SQX9SAvh6LU *(3-Minute Pitch · Section 3.3 Timestamps)* |
 | **03 Public GitHub Repository (Created >= Nov 25, 2026)** | https://github.com/SmashNdashH/Team-Bhon-Doe-Aethermind-2026 *(Public MIT · Created Dec 5, 2026 · Static Round 1 UI + Docs Only)* |
 | **04 Deployed Frontend Prototype (Vercel)** | https://sabdhan-ai.vercel.app *(Live Vercel Deployment · Auto-builds `frontend/` via `vercel.json`)* |
 
