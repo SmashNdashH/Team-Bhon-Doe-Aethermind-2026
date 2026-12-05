@@ -93,10 +93,10 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-signal-amber/45 bg-signal-amber/10 px-3 py-1 text-[11px] font-mono text-amber-200 max-w-full">
-                <ShieldAlert className="w-3.5 h-3.5 text-signal-amber shrink-0" aria-hidden="true" />
-                <span className="truncate">{ROUND_1_BADGE}</span>
+            <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+              <div className="inline-flex items-start gap-1.5 rounded-2xl border border-signal-amber/45 bg-signal-amber/10 px-3 py-1 text-[11px] font-mono text-amber-200 max-w-full">
+                <ShieldAlert className="w-3.5 h-3.5 text-signal-amber shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="whitespace-normal break-words">{ROUND_1_BADGE}</span>
               </div>
 
               <button
