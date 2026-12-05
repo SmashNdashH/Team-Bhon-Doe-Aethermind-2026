@@ -11,7 +11,14 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react'
-import { FAMILY_GUARDIAN_STEPS } from '../data/mockScenarios'
+import {
+  FAMILY_GUARDIAN_STEPS,
+  GUARDIAN_SCENARIO_ID,
+  SCAM_SCENARIOS,
+} from '../data/mockScenarios'
+import { toBanglaDigits } from '../lib/bnDigits'
+
+const guardianScenario = SCAM_SCENARIOS.find((s) => s.id === GUARDIAN_SCENARIO_ID)
 
 export default function FamilyGuardianView({ lang }) {
   const [stepIndex, setStepIndex] = useState(1)
@@ -37,8 +44,7 @@ export default function FamilyGuardianView({ lang }) {
       return
     }
     setSpeaking(true)
-    const script =
-      'মা, চিন্তার কোনো কারণ নেই। এই বিকাশ মেসেজটি ভুয়া। কোনো পিন বা *২৪৭# ডায়াল করবেন না। ঢাকায় আপনার ছেলের ফোনে ইতিমধ্যে সতর্কবার্তা পাঠানো হয়েছে।'
+    const script = guardianScenario.voiceReassuranceBn
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel()
@@ -122,7 +128,7 @@ export default function FamilyGuardianView({ lang }) {
 
           <div className="mt-4 space-y-3">
             <div className="rounded-xl bg-black/45 border border-white/10 p-3.5 text-sm font-bangla text-emerald-50 leading-relaxed" lang="bn">
-              “আসসালামু আলাইকুম আঙ্কেল, আপনার ছেলের পাঠানো ১২,০০০ টাকা বিকাশে আটকে আছে। টাকা তুলতে এখনই *২৪৭# ডায়াল করে আপনার গোপন পিন দিন।”
+              “{guardianScenario.smsText}”
             </div>
 
             <div
@@ -146,8 +152,8 @@ export default function FamilyGuardianView({ lang }) {
                   </p>
                   <p className="text-xs text-emerald-100/80 mt-1 font-bangla">
                     {isBn
-                      ? 'প্রতারক নম্বর: +8801755-000908 · ঝুঁকি স্কোর: ৯৭/১০০'
-                      : 'Flagged Sender: +8801755-000908 · Risk Score: 97/100'}
+                      ? `প্রতারক নম্বর: ${guardianScenario.sender} · ঝুঁকি স্কোর: ${toBanglaDigits(guardianScenario.riskScore)}/১০০`
+                      : `Flagged Sender: ${guardianScenario.sender} · Risk Score: ${guardianScenario.riskScore}/100`}
                   </p>
                 </div>
               </div>
@@ -216,14 +222,14 @@ export default function FamilyGuardianView({ lang }) {
               }`}
             >
               <p className="text-xs font-mono font-bold text-amber-200">
-                {isBn ? 'তাৎক্ষণিক ফ্যামিলি এলার্ট' : 'LIVE GUARDIAN TELEMETRY'}
+                {isBn ? 'ফ্যামিলি এলার্ট প্রিভিউ (মক)' : 'GUARDIAN ALERT PREVIEW (MOCK)'}
               </p>
               <p className="text-sm font-semibold text-white mt-1.5 font-bangla">
                 {isBn ? activeStep.guardianStatusBn : activeStep.guardianStatusEn}
               </p>
               <p className="text-xs text-emerald-100/75 mt-1 font-bangla">
                 {isBn
-                  ? 'অবস্থান: কুমিল্লা · আক্রান্ত প্রেরক: +8801755-000908 · অ্যাকশন: পিন ও *২৪৭# ব্লক করা হয়েছে'
+                  ? `অবস্থান: কুমিল্লা · আক্রান্ত প্রেরক: ${guardianScenario.sender} · অ্যাকশন: পিন ও *২৪৭# ব্লক করা হয়েছে`
                   : 'Device: Mom (Cumilla) · Trigger: Fake Remittance PIN Trap · Action: Blocked & Logged'}
               </p>
             </div>

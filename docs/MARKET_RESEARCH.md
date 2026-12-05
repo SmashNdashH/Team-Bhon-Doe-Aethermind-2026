@@ -132,7 +132,7 @@ Existing defenses in Bangladesh fall into five fragmented buckets, leaving users
 | :--- | :--- | :--- | :--- |
 | **TAM (Total Addressable Market)** | 76.87M active MFS accounts (50M+ smartphone-accessible active users x ৳49/mo = ৳2,940 crore/yr B2C equivalent) + 61 commercial banks & 13 MFS operators B2B fraud-tech spend (~৳360 crore/yr) | **~৳3,300 crore / yr** | **~$275 million / yr** |
 | **SAM (Serviceable Available Market)** | 12M urban-to-rural financially connected households (Family Guardian addressable: 12M x ৳588/yr = ৳705.6 crore) + 25 Tier-1/Tier-2 MFS & digital-first banks (~৳90 crore/yr B2B API) | **~৳795.6 crore / yr** | **~$66.3 million / yr** |
-| **SOM (Serviceable Obtainable Market - 24 Months)** | 35,000 paid Family Guardian subscriptions (~৳2.06 crore ARR) + 120,000 Telco VAS micro-pack subscribers at ৳15/mo net ৳9/mo share (~৳1.30 crore ARR) + 4 B2B MFS/Bank API contracts at avg ৳30 lakh/yr (~৳1.20 crore ARR) | **~৳4.56 crore / yr** *(Conservative Yr-2 target: ৳2.67 crore to ৳4.56 crore ARR)* | **~$222K to $380K / yr** |
+| **SOM (Serviceable Obtainable Market - 24 Months)** | 35,000 paid Family Guardian subscriptions (~৳2.06 crore ARR) + 120,000 Telco VAS micro-pack subscribers at ৳15/mo net ৳9/mo share (~৳1.30 crore ARR) + 4 full B2B MFS/Bank API contracts at ৳36 lakh full-contract ACV (~৳1.44 crore ARR) | **~৳4.79 crore / yr** *(Conservative Yr-2 range: ৳3.41 crore to ৳4.79 crore ARR; the low case equals the Month-24 projection)* | **~$285K to $400K / yr** |
 
 ### 6.3 Phased Go-to-Market (GTM) Strategy
 
@@ -176,14 +176,16 @@ Existing defenses in Bangladesh fall into five fragmented buckets, leaving users
 | :--- | :--- | :--- |
 | **Base SaaS License** | **৳2,00,000 / month** (mid-tier avg) | Dedicated VPC / on-prem container deployment + BFIU audit telemetry |
 | **Usage Fee (2M scored txns/mo @ ৳0.075 avg)** | **৳1,50,000 / month** | Pre-transaction velocity + mule cluster + scam-phrase correlation |
-| **Average Monthly Revenue per B2B Client** | **৳3,50,000 / month** (**৳42 lakh ACV**) | Range: ৳24 lakh to ৳60 lakh ACV depending on transaction volume |
+| **Steady-State Monthly Revenue per B2B Client (full volume)** | **৳3,50,000 / month** (**৳42 lakh steady-state ACV**) | Range: ৳24 lakh to ৳60 lakh ACV depending on transaction volume |
 | **Dedicated Cloud/Infra + Support Cost / Client** | **-৳63,000 / month** | ~18% COGS for dedicated high-availability CPU nodes & integration support |
 | **B2B Gross Margin** | **~82%** (**৳2,87,000 / mo**) | High operating leverage after core engine build |
 
+Contract ramp used in every projection: ৳24 lakh pilot ACV (Year 1) → ৳36 lakh full-contract ACV (Year 2) → ৳42 lakh steady-state ACV (৳3.5 lakh/mo at full volume).
+
 #### C. 24-Month Blended Revenue Projection (Conservative Path to Profitability)
 
-- **Month 12:** 12,000 Family Guardian users (৳70.56 lakh ARR) + 40,000 Telco VAS users @ ৳9 net (৳43.20 lakh ARR) + 2 B2B Pilot Contracts @ ৳24 lakh ACV (৳48 lakh ARR) = **~৳1.62 crore ARR**.
-- **Month 24:** 25,000 Family Guardian users (৳1.47 crore ARR) + 80,000 Telco VAS users @ ৳9 net (৳86.40 lakh ARR) + 3 Full B2B Contracts @ ৳36 lakh avg ACV (৳1.08 crore ARR) = **~৳3.41 crore ARR** (with break-even reached around Month 11-13).
+- **Month 12:** 12,000 Family Guardian users (৳70.56 lakh ARR) + 40,000 Telco VAS users @ ৳9 net (৳43.20 lakh ARR) + 2 B2B Pilot Contracts @ ৳24 lakh pilot ACV (৳48 lakh ARR) = **~৳1.62 crore ARR**.
+- **Month 24:** 25,000 Family Guardian users (৳1.47 crore ARR) + 80,000 Telco VAS users @ ৳9 net (৳86.40 lakh ARR) + 3 Full B2B Contracts @ ৳36 lakh full-contract ACV (৳1.08 crore ARR) = **~৳3.41 crore ARR** (with break-even reached around Month 11-13).
 
 ---
 
