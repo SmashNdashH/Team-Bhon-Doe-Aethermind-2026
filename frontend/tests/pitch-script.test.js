@@ -21,7 +21,7 @@ test('stated counts match the text', () => {
 
 test('no overclaiming or stale facts', () => {
   for (const s of ['in real time', 'because our system understands', 'our live Round 1', '60fps',
-    '"64-District Map"', 'Live Phone Scam-Shield'])
+    '"64-District Map"', 'Live Phone Scam-Shield', 'Sabdhan speaks Bangla reassurance', '2:55 - 2:59'])
     assert.ok(!md.includes(s), s)
   assert.ok(md.includes('B-roll re-recorded after phone-number masking'))
 })
