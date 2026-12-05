@@ -16,6 +16,24 @@ test('footer shows the non-affiliation line in both languages', () => {
   assert.ok(app.includes(NON_AFFILIATION_EN) && app.includes(NON_AFFILIATION_BN))
 })
 
+test('footer gives the non-affiliation line its own row', () => {
+  const app = readRepoFile('frontend/src/App.jsx')
+  const footer = app.slice(app.indexOf('<footer'), app.indexOf('</footer>'))
+  assert.ok(!footer.includes('flex flex-col sm:flex-row items-center justify-between gap-2'), 'three columns cramp at 640-1279px')
+  assert.match(footer, /md:flex-row[\s\S]*<\/div>\s*<p className="font-mono text-center/)
+})
+
+test('simulator subtitle says preview and pre-scripted in Bangla too', () => {
+  const sim = readRepoFile('frontend/src/components/ScamSimulatorView.jsx')
+  assert.ok(!sim.includes('সাথে সাথে ফোনের স্ক্রিন ও ঝুঁকি বিশ্লেষণ দেখুন'))
+  assert.ok(sim.includes('পরিকল্পিত বাংলা/বাংলিশ শনাক্তকরণের প্রিভিউ'))
+})
+
+test('sprint cards without commits render no empty list', () => {
+  const b2b = readRepoFile('frontend/src/components/B2BConsoleRoadmapView.jsx')
+  assert.match(b2b, /Object\.keys\(item\.commits\)\.length > 0 &&\s*\(\s*<ul/)
+})
+
 test('map tab label and derived sprint count', () => {
   assert.match(readRepoFile('frontend/src/App.jsx'), /labelEn: 'District Hotspot Map',\s*labelBn: 'জেলা হটস্পট ম্যাপ'/)
   const b2b = readRepoFile('frontend/src/components/B2BConsoleRoadmapView.jsx')

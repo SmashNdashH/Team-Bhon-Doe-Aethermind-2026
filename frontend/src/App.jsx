@@ -260,14 +260,16 @@ export default function App() {
 
       {/* Footer */}
       <footer className="border-t border-emerald-500/15 bg-black/40 py-3 px-4 sm:px-6 text-xs text-emerald-100/70">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="font-mono">
-            Sabdhan AI · Team Bhon-Doe (AM26-0463) · North South University · Aethermind 2026 Fintech Track
-          </p>
-          <p className="font-mono text-emerald-300/80">
-            MIT License · Static Round 1 UI Mockup Only (Section 5.3 Compliant)
-          </p>
-          <p className="font-mono text-emerald-200/70">
+        <div className="max-w-7xl mx-auto flex flex-col items-center gap-1.5">
+          <div className="w-full flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
+            <p className="font-mono">
+              Sabdhan AI · Team Bhon-Doe (AM26-0463) · North South University · Aethermind 2026 Fintech Track
+            </p>
+            <p className="font-mono text-emerald-300/80">
+              MIT License · Static Round 1 UI Mockup Only (Section 5.3 Compliant)
+            </p>
+          </div>
+          <p className="font-mono text-center text-emerald-200/70">
             {isBn ? NON_AFFILIATION_BN : NON_AFFILIATION_EN}
           </p>
         </div>

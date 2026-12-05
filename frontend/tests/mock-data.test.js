@@ -4,11 +4,20 @@ import * as data from '../src/data/mockScenarios.js'
 import { readRepoFile, listSourceFiles } from './helpers.js'
 
 const { SCAM_SCENARIOS, DISTRICT_HOTSPOTS, FAMILY_GUARDIAN_STEPS } = data
-const REAL_BD_MOBILE = /(?:\+?880)?01[3-9]\d{2}-?\d{6}/
+// 11-digit BD mobile (01[3-9] + 8 digits), with optional +880 and space or hyphen separators.
+const REAL_BD_MOBILE = /(?:\+?880[\s-]?)?0?1[3-9](?:[\s-]?\d){8}(?!\d)/
 
-test('no realistic BD mobile number anywhere in frontend/src', () => {
-  for (const f of listSourceFiles('frontend/src', ['.js', '.jsx']))
-    assert.doesNotMatch(readRepoFile(f), REAL_BD_MOBILE, f)
+test('phone pattern catches spaced and hyphenated forms but not masked ones', () => {
+  for (const s of ['01711-000492', '01711 000492', '+880 1711 000492', '+8801711000492', '017 1100 0492'])
+    assert.match(s, REAL_BD_MOBILE, s)
+  for (const s of ['+88017XX-XXX492', '017XX-XXX492', '16167', '*247#'])
+    assert.doesNotMatch(s, REAL_BD_MOBILE, s)
+})
+
+test('no realistic BD mobile number in the app, deck or docs', () => {
+  const files = [...listSourceFiles('frontend/src', ['.js', '.jsx']), 'README.md', 'docs/pitch_deck.html',
+    'docs/MARKET_RESEARCH.md', 'docs/ARCHITECTURE_PLAN.md']
+  for (const f of files) assert.doesNotMatch(readRepoFile(f), REAL_BD_MOBILE, f)
 })
 
 test('senders are masked to operator digit + last 3', () => {
@@ -39,6 +48,16 @@ test('guardian story is about a mother, and the steps use the same sender', () =
   assert.ok(sc.voiceReassuranceBn?.startsWith('মা,'))
   assert.ok(FAMILY_GUARDIAN_STEPS[0].parentStatusEn.includes(sc.sender))
   assert.ok(FAMILY_GUARDIAN_STEPS[0].parentStatusBn.includes(sc.sender))
+})
+
+test('guardian relay status takes its score from the scenario', async () => {
+  const { toBanglaDigits } = await import('../src/lib/bnDigits.js')
+  const sc = SCAM_SCENARIOS.find((x) => x.id === data.GUARDIAN_SCENARIO_ID)
+  const blocked = FAMILY_GUARDIAN_STEPS.find((st) => st.id === 'blocked')
+  assert.ok(blocked.relayStatusEn.includes(`${sc.riskScore}/100`))
+  assert.ok(blocked.relayStatusBn.includes(`${toBanglaDigits(sc.riskScore)}/১০০`))
+  const src = readRepoFile('frontend/src/data/mockScenarios.js')
+  assert.ok(!src.includes("'Risk Score 97/100 Detected'") && !src.includes("'৯৭/১০০ ঝুঁকি শনাক্ত'"), 'score is hard-coded')
 })
 
 test('phishing domain is defanged', () => {

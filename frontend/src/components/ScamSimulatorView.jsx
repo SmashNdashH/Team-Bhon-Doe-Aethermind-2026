@@ -403,7 +403,7 @@ export default function ScamSimulatorView({ lang, onJumpToGuardian }) {
               </h2>
               <p className="text-xs text-emerald-100/70">
                 {isBn
-                  ? 'যেকোনো কার্ডে ক্লিক করে সাথে সাথে ফোনের স্ক্রিন ও ঝুঁকি বিশ্লেষণ দেখুন'
+                  ? 'যেকোনো কার্ডে ক্লিক করে পরিকল্পিত বাংলা/বাংলিশ শনাক্তকরণের প্রিভিউ দেখুন: সন্দেহজনক শব্দ হাইলাইট ও ভুল এলার্ট এড়ানো (পূর্বনির্ধারিত)'
                   : 'Click any preset to preview the planned Bangla/Banglish detection flow, phrase highlighting and false-alarm handling (pre-scripted)'}
               </p>
             </div>

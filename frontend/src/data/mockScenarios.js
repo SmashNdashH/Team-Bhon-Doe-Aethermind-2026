@@ -1,5 +1,6 @@
 // Static Round 1 Mock Data ONLY (Section 5.3 Compliant)
 // Zero backend API calls, zero database connections, zero live ML inference.
+import { toBanglaDigits } from '../lib/bnDigits.js'
 
 export const ROUND_1_BADGE =
   'Round 1 Interactive UI Prototype · Pre-scripted Mock Scenarios · Real AI Engine Builds Dec 11-20'
@@ -659,6 +660,9 @@ export const DISTRICT_HOTSPOTS = [
   },
 ]
 
+// The guardian flow shows the same score as its scenario card.
+const GUARDIAN_RISK_SCORE = SCAM_SCENARIOS.find((s) => s.id === GUARDIAN_SCENARIO_ID).riskScore
+
 export const FAMILY_GUARDIAN_STEPS = [
   {
     id: 'incoming',
@@ -681,8 +685,8 @@ export const FAMILY_GUARDIAN_STEPS = [
     parentStatusBn: 'রেড শিল্ড: *২৪৭# ও পিন দেওয়া বন্ধ + বাংলা সতর্কতা বাজছে',
     guardianStatusEn: 'Compiling critical alert packet (< 3 sec)...',
     guardianStatusBn: 'জরুরি সতর্কবার্তা প্রস্তুত হচ্ছে (< ৩ সেকেন্ড)...',
-    relayStatusEn: 'Risk Score 97/100 Detected',
-    relayStatusBn: '৯৭/১০০ ঝুঁকি শনাক্ত',
+    relayStatusEn: `Risk Score ${GUARDIAN_RISK_SCORE}/100 Detected`,
+    relayStatusBn: `${toBanglaDigits(GUARDIAN_RISK_SCORE)}/১০০ ঝুঁকি শনাক্ত`,
   },
   {
     id: 'alerted',

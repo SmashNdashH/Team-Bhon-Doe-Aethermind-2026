@@ -235,11 +235,13 @@ export default function B2BConsoleRoadmapView({ lang }) {
                   </span>
                   <TrendingUp className="w-3 h-3 text-signal-amber" aria-hidden="true" />
                 </div>
-                <ul className="mt-1 space-y-0.5">
-                  {Object.entries(item.commits).map(([name, task]) => (
-                    <li key={name}>{`${name}: ${task}`}</li>
-                  ))}
-                </ul>
+                {Object.keys(item.commits).length > 0 && (
+                  <ul className="mt-1 space-y-0.5">
+                    {Object.entries(item.commits).map(([name, task]) => (
+                      <li key={name}>{`${name}: ${task}`}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           ))}
