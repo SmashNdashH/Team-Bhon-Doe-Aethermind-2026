@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import {
   Building2,
   Globe,
@@ -13,6 +13,12 @@ import ScamSimulatorView from './components/ScamSimulatorView'
 import HotspotMapView from './components/HotspotMapView'
 import FamilyGuardianView from './components/FamilyGuardianView'
 import B2BConsoleRoadmapView from './components/B2BConsoleRoadmapView'
+import ShieldGridScene from './components/ShieldGridScene'
+
+// Two hero variants for the team to compare: 2D canvas (default) or the
+// Three.js Silicon City port via ?hero=3d (code-split, so three.js only loads then).
+const SiliconShieldScene = lazy(() => import('./components/SiliconShieldScene'))
+const HERO_3D = new URLSearchParams(window.location.search).get('hero') === '3d'
 
 const TABS = [
   {
@@ -45,6 +51,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('simulator')
   const [lang, setLang] = useState('en')
   const tabRefs = useRef([])
+  const waveRef = useRef(null)
   const isBn = lang === 'bn'
 
   const handleTabKeyDown = (e, index) => {
@@ -169,9 +176,20 @@ export default function App() {
         tabIndex={-1}
         className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4"
       >
-        {/* Compact Hero Context Strip */}
-        <section className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-1">
-          <div>
+        {/* Hero: live shield scene behind the headline */}
+        <section className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-obsidian min-h-[440px] md:min-h-[300px]">
+          {HERO_3D ? (
+            <Suspense fallback={null}>
+              <SiliconShieldScene waveRef={waveRef} />
+            </Suspense>
+          ) : (
+            <ShieldGridScene waveRef={waveRef} />
+          )}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none bg-gradient-to-b md:bg-gradient-to-r from-obsidian from-35% via-obsidian/70 via-55% md:from-25% md:via-45% to-transparent to-80% md:to-65%"
+          />
+          <div className="relative z-10 p-5 sm:p-7 pb-24 md:pb-14 max-w-xl">
             <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white font-bangla">
               {isBn
                 ? 'পিন বা ওটিপি হারানোর আগেই বাংলা ও বাংলিশ প্রতারণা থামান'
@@ -182,14 +200,38 @@ export default function App() {
                 ? 'বাংলাদেশ ব্যাংকের তথ্যমতে এমএফএস প্রতারণায় মাত্র ৮.৭% টাকা উদ্ধার হয়। সাবধান এআই তাৎক্ষণিক অডিও সতর্কতা ও ফ্যামিলি গার্ডিয়ানের মাধ্যমে প্রতারণা রোধ করে।'
                 : 'When MFS fraud hits, only 8.7% of stolen funds are recovered (Bangladesh Bank). Sabdhan AI intercepts social engineering in real time with Bangla voice alerts and Family Guardian protection.'}
             </p>
+            <div className="flex flex-wrap gap-2 text-[11px] font-mono mt-3">
+              <span className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 text-emerald-300">
+                SDG Target 8.10 · 1.4 · 16.4
+              </span>
+              <span className="rounded-lg bg-mfs-magenta/10 border border-mfs-magenta/35 px-2.5 py-1 text-pink-200">
+                AM26-0463 · Aethermind 2026
+              </span>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2 text-[11px] font-mono shrink-0">
-            <span className="rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 text-emerald-300">
-              SDG Target 8.10 · 1.4 · 16.4
+          <div
+            className={`absolute z-10 bottom-3 left-3 right-3 md:left-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 rounded-xl border border-emerald-500/15 bg-obsidian/80 backdrop-blur-sm px-3 py-2 text-[11px] text-emerald-100/85 ${
+              isBn ? 'font-bangla' : 'font-mono'
+            }`}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-shield-emerald" aria-hidden="true" />
+              {isBn ? 'নিরাপদ লেনদেন' : 'Safe transaction'}
             </span>
-            <span className="rounded-lg bg-mfs-magenta/10 border border-mfs-magenta/35 px-2.5 py-1 text-pink-200">
-              AM26-0463 · Aethermind 2026
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-danger-crimson" aria-hidden="true" />
+              {isBn ? 'শিল্ডে প্রতারণা আটকানো' : 'Scam stopped at shield'}
             </span>
+            <span className="text-emerald-200/60">
+              {isBn ? 'প্রতীকী অ্যানিমেশন · মক ডেটা' : 'Illustrative animation · mock data'}
+            </span>
+            <button
+              type="button"
+              onClick={() => waveRef.current?.()}
+              className="motion-reduce:hidden rounded-lg border border-danger-crimson/45 bg-danger-crimson/10 px-2.5 py-1 text-red-200 hover:bg-danger-crimson/20 transition cursor-pointer"
+            >
+              {isBn ? 'স্ক্যাম আক্রমণ দেখুন' : 'Simulate scam wave'}
+            </button>
           </div>
         </section>
 
